@@ -1,1 +1,3597 @@
-placeholder
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قالب مادر آزمون و پاسخ‌نامه تشریحی — نسخه شخصی‌سازی‌شده هوشمند</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/b-zar-font@v1.0.0/B-Zar-font-face.css" rel="stylesheet" type="text/css" />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/b-nazanin-font@v1.0.0/B-Nazanin-font-face.css" rel="stylesheet" type="text/css" />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+:root{ --fa-font:'B Zar','Vazirmatn',Tahoma,sans-serif; --ts:1; --frame-color:#000000; --frame-w:1.5px; --accent:#1e3a8a; }
+[hidden]{display:none !important}
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      -webkit-text-size-adjust: 100% !important;
+      text-size-adjust: 100% !important;
+    }
+    html, body {
+      -webkit-text-size-adjust: 100% !important;
+      text-size-adjust: 100% !important;
+    }
+    body {
+      font-family: var(--fa-font);
+      font-weight: bold;
+      background-color: #f1f5f9;
+      color: #000;
+      line-height: 1.5;
+      padding: 15px;
+      min-width: 210mm;
+    }
+
+    /* ===== نوار ابزار بالای صفحه (چاپ نمی‌شود) ===== */
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 12px auto;
+      background: #ffffff;
+      padding: 12px 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .toolbar-title {
+      font-family: var(--fa-font);
+      font-size: 15.5px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+    .toolbar-hint {
+      font-family: var(--fa-font);
+      font-size: 12.2px;
+      color: #334155;
+      font-weight: bold;
+      margin-top: 2px;
+    }
+    .toolbar-opt {
+      font-family: var(--fa-font);
+      font-size: 12.5px;
+      font-weight: bold;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .btn {
+      border: none;
+      padding: 6px 12px;
+      font-family: var(--fa-font);
+      font-weight: bold;
+      font-size: 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      background-color: #1e3a8a;
+      color: #ffffff;
+      transition: background-color 0.15s ease;
+    }
+    .btn:hover {
+      background-color: #1e40af;
+    }
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 12px;
+      border-radius: 5px;
+    }
+    .btn-green { background-color: #047857; }
+    .btn-green:hover { background-color: #065f46; }
+    .btn-gray { background-color: #475569; }
+    .btn-gray:hover { background-color: #334155; }
+    .btn-amber { background-color: #b45309; }
+    .btn-amber:hover { background-color: #92400e; }
+    .btn-red { background-color: #b91c1c; }
+    .btn-red:hover { background-color: #991b1b; }
+    .btn-outline {
+      background-color: #ffffff;
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+    }
+    .btn-outline:hover {
+      background-color: #eff6ff;
+    }
+
+    /* ===== پنل مدیریت هوشمند پروفایل‌ها و تنظیمات ===== */
+    .control-deck {
+      max-width: 210mm;
+      margin: 0 auto 14px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--fa-font);
+    }
+    .panel-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+    .panel-card > summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-bottom: 1px solid transparent;
+      font-size: 14px;
+      font-weight: bold;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    .panel-card[open] > summary {
+      border-bottom-color: #e2e8f0;
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+    .panel-body {
+      padding: 12px 14px;
+      font-size: 12.5px;
+    }
+
+    /* نوار انتخاب سریع پروفایل درس */
+    .profile-hero {
+      background: linear-gradient(to left, #eff6ff, #f8fafc);
+      border: 1.5px solid #93c5fd;
+      border-radius: 8px;
+      padding: 12px 14px;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.07);
+    }
+    .profile-hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .profile-select-wrap {
+      flex: 1 1 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .profile-select-wrap label {
+      font-size: 13.5px;
+      color: #1e3a8a;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .profile-badge {
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 12px;
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+    }
+    .profile-badge.modified {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+    .profile-badge.custom {
+      background: #d1fae5;
+      color: #065f46;
+      border-color: #6ee7b7;
+    }
+    .profile-select-wrap select {
+      width: 100%;
+      font-family: var(--fa-font);
+      font-weight: bold;
+      font-size: 13.5px;
+      padding: 6px 10px;
+      border: 1.5px solid #2563eb;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .profile-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .profile-meta-strip {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed #bfdbfe;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: #334155;
+    }
+    .profile-meta-strip span strong {
+      color: #0f172a;
+    }
+
+    /* فرم‌ها و شبکه‌بندی پنل‌ها */
+    .s-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px 12px;
+    }
+    .s-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px 10px;
+    }
+    .s-grid label, .s-grid-4 label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      color: #334155;
+      font-size: 12px;
+    }
+    .s-grid input[type=text], .s-grid input[type=date], .s-grid select,
+    .s-grid-4 input[type=text], .s-grid-4 input[type=date], .s-grid-4 select {
+      font-family: var(--fa-font);
+      font-weight: bold;
+      font-size: 12.5px;
+      padding: 5px 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      background: #fff;
+      color: #0f172a;
+      width: 100%;
+    }
+    .s-grid input:focus, .s-grid select:focus,
+    .s-grid-4 input:focus, .s-grid-4 select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37,99,235,0.12);
+    }
+    .s-grid input[type=color] {
+      width: 100%;
+      height: 30px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 1px;
+      background: #fff;
+    }
+    .s-grid .chk, .s-grid-4 .chk {
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      padding-top: 16px;
+    }
+    .s-title {
+      grid-column: 1 / -1;
+      color: #1e3a8a;
+      font-size: 12.8px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .s-note {
+      grid-column: 1 / -1;
+      color: #475569;
+      font-size: 11.8px;
+      line-height: 1.75;
+      background: #f8fafc;
+      padding: 6px 9px;
+      border-radius: 5px;
+      border: 1px solid #e2e8f0;
+    }
+    .panel-footer-bar {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* بخش مدیریت پروفایل‌های سفارشی */
+    .custom-prof-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+    .custom-prof-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .custom-prof-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 6px 10px;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-family: var(--fa-font);
+      font-size: 12.5px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast-msg.show {
+      opacity: 1;
+    }
+
+    /* ===== ساختار صفحات A4 ===== */
+    #pdf-wrapper {
+      width: 210mm;
+      margin: 0 auto;
+    }
+    .pdf-page {
+      width: 210mm;
+      min-height: 296mm;
+      background: #ffffff;
+      padding: 5.5mm 8.5mm;
+      margin-bottom: 15px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--fa-font);
+      font-weight: bold;
+    }
+    .page-content {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--fa-font);
+      font-weight: bold;
+    }
+
+    /* ===== کادر سربرگ کاملاً هماهنگ با سربرگ رسمی نمونه ===== */
+    .header-box-wrap {
+      width: 100%;
+      margin-bottom: 6px;
+      background: #ffffff;
+    }
+    .header-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      margin-bottom: 0;
+      font-family: var(--fa-font);
+      font-size: calc(12.6px * var(--ts));
+      font-weight: bold;
+      direction: rtl;
+      background: #ffffff;
+    }
+    .header-table td {
+      border: var(--frame-w) solid var(--frame-color);
+      padding: 4px 7px;
+      vertical-align: top;
+      text-align: right;
+      font-family: var(--fa-font);
+      font-weight: bold;
+      background-color: #ffffff;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      line-height: 1.52;
+    }
+    .header-center {
+      text-align: center !important;
+      vertical-align: middle !important;
+      font-family: var(--fa-font);
+      font-weight: bold;
+      background-color: #ffffff !important;
+      font-size: calc(13px * var(--ts));
+      line-height: 1.45;
+    }
+    .header-stamp {
+      text-align: center;
+      font-size: calc(11.5px * var(--ts));
+      color: #334155;
+      margin-top: 2px;
+    }
+    .header-link {
+      font-family: var(--fa-font);
+      font-weight: bold;
+      color: #047857;
+      text-decoration: underline;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    .grading-row td {
+      padding: 3px 7px !important;
+      vertical-align: middle !important;
+      font-size: calc(12.2px * var(--ts));
+      background-color: #ffffff;
+    }
+    .meta-strip-row td {
+      padding: 2.5px 7px !important;
+      vertical-align: middle !important;
+      font-size: calc(12.2px * var(--ts));
+      background-color: #ffffff;
+    }
+
+    /* ===== کادر مستقل سؤالات و پاسخ‌ها ===== */
+    .questions-box-wrap {
+      width: 100%;
+      margin-top: 2px;
+      background: #ffffff;
+    }
+    .questions-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-family: var(--fa-font);
+      font-size: calc(13.5px * var(--ts));
+      font-weight: bold;
+      direction: rtl;
+      background: #ffffff;
+    }
+    .questions-table th, .questions-table td {
+      border: var(--frame-w) solid var(--frame-color);
+      padding: 4px 7px;
+      vertical-align: middle;
+      font-family: var(--fa-font);
+      font-weight: bold;
+      background-color: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      min-width: 0;
+    }
+    .questions-table th {
+      background-color: #ffffff;
+      text-align: center;
+      font-size: 13.8px;
+      height: 23px;
+      vertical-align: middle;
+      color: #000;
+    }
+    .chapter-banner td {
+      background-color: #ffffff !important;
+      text-align: center !important;
+      font-family: var(--fa-font);
+      font-size: 13px;
+      font-weight: bold;
+      padding: 2px 6px !important;
+      color: #000;
+      border-top: var(--frame-w) solid var(--frame-color);
+      border-bottom: var(--frame-w) solid var(--frame-color);
+    }
+    .col-row {
+      width: 7%;
+      text-align: center !important;
+      vertical-align: middle !important;
+      font-family: var(--fa-font);
+      font-size: 13.8px;
+      font-weight: bold;
+      background-color: #ffffff !important;
+    }
+    .col-desc {
+      width: 84%;
+      text-align: right !important;
+      vertical-align: middle !important;
+      font-family: var(--fa-font);
+      font-weight: bold;
+      background-color: #ffffff !important;
+      overflow: hidden;
+    }
+    .col-score {
+      width: 9%;
+      text-align: center !important;
+      vertical-align: middle !important;
+      font-family: var(--fa-font);
+      font-size: 13.2px;
+      font-weight: bold;
+      background-color: #ffffff !important;
+    }
+
+    /* ===== عنوان سؤال و برچسب بارم آبی (#1e3a8a) ===== */
+    .q-title-line {
+      font-family: var(--fa-font);
+      font-size: 13.5px;
+      font-weight: bold;
+      color: #000;
+      background-color: #ffffff;
+      margin-bottom: 2px;
+      line-height: 1.48;
+    }
+    .pts-note {
+      font-family: var(--fa-font);
+      font-size: calc(11.6px * var(--ts));
+      font-weight: bold;
+      color: #1e3a8a;
+    }
+    .sub-pts {
+      font-family: var(--fa-font);
+      font-size: calc(11.4px * var(--ts));
+      font-weight: bold;
+      color: #1e3a8a;
+      margin-right: 4px;
+    }
+
+    /* ===== زیرسؤال‌ها (الف، ب، پ ...) و فضای پاسخ ===== */
+    .subparts-wrap {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background-color: #ffffff;
+      max-width: 100%;
+    }
+    .subpart-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      padding: 4px 8px 5px 8px;
+      background-color: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      max-width: 100%;
+      overflow: hidden;
+    }
+    .subpart-head {
+      font-family: var(--fa-font);
+      font-size: calc(13px * var(--ts));
+      font-weight: bold;
+      color: #000;
+      background-color: #ffffff;
+      line-height: 1.48;
+      margin-bottom: 2px;
+    }
+    .subpart-title-badge {
+      color: #1e3a8a;
+      font-weight: bold;
+      margin-left: 4px;
+    }
+    .subpart-work-space {
+      min-height: 36px;
+      border-bottom: 1px dotted #94a3b8;
+      margin-top: 3px;
+      padding-bottom: 2px;
+      line-height: 1.65;
+    }
+    .subpart-work-space-lg {
+      min-height: 54px;
+      border-bottom: 1px dotted #94a3b8;
+      margin-top: 3px;
+      padding-bottom: 2px;
+      line-height: 1.7;
+    }
+
+    /* ===== گزینه‌های تستی ===== */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 12px;
+      margin-top: 3px;
+      font-size: 12.8px;
+      color: #0f172a;
+    }
+    .options-row-4 {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 14px;
+      margin-top: 3px;
+      font-size: 12.8px;
+      color: #0f172a;
+    }
+    .options-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px 10px;
+      margin-top: 4px;
+      padding: 3px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      background-color: #ffffff;
+      align-items: center;
+    }
+    .opt-box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--fa-font);
+      font-size: calc(13px * var(--ts));
+      font-weight: bold;
+      color: #000;
+    }
+    .opt-label {
+      color: #1e3a8a;
+      font-family: var(--fa-font);
+      font-weight: bold;
+    }
+
+    /* ===== چارچوب‌های داخلی سؤال و پاسخ ===== */
+    .fg-exam-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      padding: 3px 7px;
+      font-family: var(--fa-font);
+      font-size: 13px;
+      font-weight: bold;
+      line-height: 1.52;
+      background-color: #ffffff;
+      margin-top: 2px;
+    }
+    .answer-box-ans {
+      border: 1px solid #cbd5e1;
+      border-right: 3px solid #1e3a8a;
+      border-radius: 3px;
+      padding: 4px 8px;
+      font-family: var(--fa-font);
+      font-size: calc(12.9px * var(--ts));
+      font-weight: bold;
+      line-height: 1.52;
+      background-color: #ffffff;
+      margin-top: 2px;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    /* ===== متن + شکل کنار هم ===== */
+    .q-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background-color: #ffffff;
+    }
+    .q-text {
+      flex: 1 1 auto;
+      text-align: right;
+      font-family: var(--fa-font);
+      font-weight: bold;
+      background-color: #ffffff;
+    }
+    .q-fig {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 3px;
+      background: #ffffff;
+      padding: 2px 4px;
+    }
+    .q-fig svg {
+      display: block;
+      background: #ffffff;
+    }
+
+    .page-footer {
+      text-align: center;
+      font-family: var(--fa-font);
+      font-size: 12px;
+      font-weight: bold;
+      padding-top: 4px;
+      margin-top: 4px;
+      flex-shrink: 0;
+      color: #000;
+      background: #ffffff;
+    }
+    .motto-banner {
+      text-align: center;
+      font-family: var(--fa-font);
+      font-size: 12.8px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+
+    /* ===== فرمول‌نویسی ریاضی (سبک MathType) — کاملاً چپ‌به‌راست ===== */
+    .mt {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      font-family: 'Times New Roman', 'B Nazanin', serif;
+      font-size: 13.5pt;
+      font-weight: bold;
+      line-height: 1.15;
+      vertical-align: -0.12em;
+      padding: 0 2px;
+      background-color: transparent;
+      max-width: 100%;
+    }
+    .mt-compact { font-size: calc(11.6pt * var(--ts)); }
+    .mt .txt {
+      font-family: 'B Nazanin', Tahoma, serif;
+      font-weight: bold;
+      font-style: normal;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .mt .num {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      font-family: 'B Nazanin', Tahoma, serif;
+      font-weight: bold;
+      font-style: normal;
+    }
+    .mt .func {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-style: normal;
+      padding-right: 1px;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+    .mt .var {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-style: italic;
+      letter-spacing: -0.2px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .mt .comp {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-style: italic;
+      margin: 0 -0.5px;
+    }
+    .mt .greek-lc {
+      font-family: 'Symbol', 'Times New Roman', serif;
+      font-weight: bold;
+      font-style: italic;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .mt .greek-uc {
+      font-family: 'Symbol', 'Times New Roman', serif;
+      font-weight: bold;
+      font-style: normal;
+    }
+    .mt .sym {
+      font-family: 'Times New Roman', 'Symbol', Tahoma, serif;
+      font-weight: bold;
+      font-style: normal;
+      padding: 0 2px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .mt .vec {
+      font-family: 'B Homa', 'B Nazanin', Tahoma, sans-serif;
+      font-weight: bold;
+      font-style: normal;
+    }
+    .mt .mt-paren {
+      font-family: 'Times New Roman', 'Symbol', serif;
+      font-weight: bold;
+      font-style: normal;
+      font-size: 115%;
+      line-height: 1;
+      display: inline-block;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .mt sup {
+      font-family: 'B Nazanin', 'Times New Roman', serif;
+      font-weight: bold;
+      font-size: 76%;
+      line-height: 0.8;
+      position: relative;
+      top: -0.46em;
+      vertical-align: baseline;
+      margin-left: -1px;
+      margin-right: 0.5px;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+    .mt sup .sym,
+    .mt .mt-deg {
+      font-family: 'Times New Roman', 'B Nazanin', serif;
+      font-weight: bold;
+      font-style: normal;
+      padding: 0 !important;
+      margin-left: -1.5px !important;
+      margin-right: 0 !important;
+      font-size: 0.96em;
+      line-height: 0.85;
+    }
+    .mt sub {
+      font-family: 'B Nazanin', 'Times New Roman', serif;
+      font-weight: bold;
+      font-size: 74%;
+      line-height: 0.85;
+      position: relative;
+      top: 0.36em;
+      vertical-align: baseline;
+      margin-left: 0.5px;
+      margin-right: 0.5px;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+
+    /* ===== نماد مثلث (Δ) ===== */
+    .mt-tri {
+      position: relative;
+      display: inline-block;
+      vertical-align: baseline;
+      margin: 0 2.5px;
+      padding-top: 0.68em;
+      line-height: 1.0;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+    .mt-tri-sym {
+      position: absolute;
+      top: 0.02em;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Times New Roman', 'Symbol', serif;
+      font-weight: bold;
+      font-style: normal;
+      font-size: 0.68em;
+      line-height: 0.85;
+      pointer-events: none;
+    }
+    .mt-tri-letters {
+      display: inline-block;
+      font-family: 'Times New Roman', serif;
+      font-weight: bold;
+      font-style: italic;
+      font-size: 0.96em;
+      line-height: 1.0;
+      vertical-align: baseline;
+      letter-spacing: 0.35px;
+    }
+    .mt-tri-letters .var { font-size: 1em; }
+
+    /* ===== رادیکال پیوسته و یکپارچه ===== */
+    .mt-sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      margin: 0 2px;
+    }
+    .mt-sqrt-sign {
+      width: 0.72em;
+      min-width: 11px;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: stretch;
+    }
+    .mt-sqrt-sign svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+    .mt-sqrt-body {
+      border-top: 1.65px solid #000;
+      padding: 1.5px 3px 0 1px;
+      line-height: 1.15;
+      display: inline-flex;
+      align-items: center;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+
+    /* ===== کسر ===== */
+    .mt-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 90%;
+      line-height: 1.18;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+    .mt-frac > span:first-child {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1.85px solid #000;
+      padding: 0 6px 2px 6px;
+      min-width: 1.5em;
+      text-align: center;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+    .mt-frac > span:last-child {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px 0 6px;
+      min-width: 1.5em;
+      text-align: center;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+    }
+    .math-center {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      text-align: center;
+      margin: 4px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      max-width: 100%;
+    }
+
+    /* ===== نمادهای ویژه MathType ===== */
+    .mt .mt-deriv {
+      display: inline-flex;
+      align-items: flex-start;
+      direction: ltr;
+      line-height: 1;
+      vertical-align: middle;
+      position: relative;
+      margin-right: 2px;
+    }
+    .mt .mt-deriv-base {
+      font-family: 'Times New Roman', 'Georgia', serif;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1;
+      display: inline-block;
+      padding-top: 4px;
+    }
+    .mt .mt-deriv-prime {
+      display: inline-block;
+      width: 0.34em;
+      height: 0.62em;
+      margin-left: 2.5px;
+      margin-top: -2px;
+      flex-shrink: 0;
+    }
+    .mt .mt-deriv-prime svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+    .mt .prime {
+      font-family: 'Times New Roman', 'Georgia', serif;
+      font-weight: 900;
+      font-style: italic;
+      display: inline-block;
+      margin-left: 0.5px;
+      margin-right: 1px;
+      line-height: 0.8;
+      vertical-align: 0.45em;
+      font-size: 96%;
+    }
+    .mt-lim {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      line-height: 1.02;
+      margin: 0 4px;
+      text-align: center;
+      direction: ltr;
+    }
+    .mt-lim > span:first-child {
+      font-family: 'Times New Roman', 'Georgia', serif;
+      font-weight: 900;
+      font-style: normal;
+      font-size: 98%;
+      line-height: 1.02;
+      padding: 0 2px;
+      letter-spacing: -0.3px;
+    }
+    .mt-lim > span:last-child {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: 'Times New Roman', 'Georgia', serif;
+      font-weight: 900;
+      font-size: 76%;
+      line-height: 1.08;
+      margin-top: 2px;
+      padding: 0 1px;
+      white-space: nowrap;
+    }
+    .mt-lim .lim-var {
+      font-family: 'Times New Roman', 'Georgia', serif;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .mt-lim .lim-arrow {
+      display: inline-flex;
+      align-items: center;
+      width: 1.15em;
+      height: 0.72em;
+      flex-shrink: 0;
+    }
+    .mt-lim .lim-arrow svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+    .mt-lim .lim-inf {
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+      font-weight: 900;
+      font-style: normal;
+      line-height: 1;
+      margin-left: 1px;
+    }
+    .mt-over {
+      border-top: 1.4px solid #000;
+      display: inline-block;
+      line-height: 1.05;
+      padding-top: 1px;
+    }
+    .mt-arc-curve {
+      position: relative;
+      display: inline-block;
+      line-height: 1.05;
+      padding: 5.5px 1px 0 1px;
+    }
+    .mt-arc-curve::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 92%;
+      min-width: 12px;
+      height: 5px;
+      transform: translateX(-50%);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 7' preserveAspectRatio='none'%3E%3Cpath d='M1,6 Q12,0.5 23,6' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      background-position: center;
+    }
+    .mt-hat {
+      font-family: 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-style: italic;
+      display: inline-block;
+    }
+    .mt-tri-top {
+      position: relative;
+      display: inline-block;
+      line-height: 1.05;
+      padding: 7px 1px 0 1px;
+    }
+    .mt-tri-top::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 9.5px;
+      height: 6.5px;
+      transform: translateX(-50%);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpolygon points='6,1 1.2,7 10.8,7' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position: center;
+    }
+
+    /* ===== تنظیمات خروجی PDF (چاپ) ===== */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      html, body {
+        width: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+      }
+      .toolbar, .control-deck, #shapeLib, .toast-msg, .no-print { display: none !important; }
+      #pdf-wrapper { width: 210mm !important; margin: 0 !important; }
+
+      .pdf-page {
+        zoom: 0.92 !important;
+        width: 228.26087mm !important;
+        min-height: 322.82609mm !important;
+        height: auto !important;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+        padding: 5.97826mm 9.23913mm !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        overflow: visible !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid-page !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      .pdf-page:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+      .pdf-page[hidden] { display: none !important; }
+      .pdf-page.page-frame { box-shadow: inset 0 0 0 var(--frame-w) var(--frame-color) !important; }
+      .page-content {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .header-box-wrap, .header-table, .header-table tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .questions-table {
+        width: 100% !important;
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+      }
+      .questions-table tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .page-footer {
+        flex-shrink: 0 !important;
+      }
+      .mt:has(.mt-frac) { vertical-align: middle; }
+    }
+
+/* ================= اصلاح تراز کسرها ================= */
+.mt{ vertical-align: baseline; }
+.mt:has(.mt-frac), .mt.has-frac{ vertical-align: middle; }
+.mt-frac{ vertical-align: middle; align-self: center; margin: 0 3px; font-size: 92%; line-height: 1.2; }
+.mt-frac > span:first-child{ border-bottom: 1.7px solid #000; padding: 0 5px 1px 5px; min-width: 1.2em; }
+.mt-frac > span:last-child{ border-top: 1.7px solid transparent; padding: 1px 5px 0 5px; min-width: 1.2em; }
+.q-title-line, .subpart-head{ line-height: 1.75; }
+.options-row-4 > div, .options-grid > div{ display:flex; align-items:center; gap:5px; }
+
+/* ================= عبارت ریاضی چپ‌به‌راست + جای پاسخ در سمت راست ================= */
+.math-line{ display:flex; direction:ltr; align-items:center; gap:10px; margin:3px 0 2px; min-height:34px; }
+.ml-expr{ flex:0 1 auto; max-width:64%; direction:ltr; text-align:left; }
+.ml-ans{ flex:1 1 auto; align-self:stretch; min-height:30px; border-bottom:1px dotted #94a3b8; }
+#pdf-wrapper.no-lines .ml-ans{ border-bottom-color:transparent; }
+#pdf-wrapper.no-lines .subpart-work-space, #pdf-wrapper.no-lines .subpart-work-space-lg{ display:none; }
+.ans-inline{ margin-top:5px; border-right-color:#047857 !important; background:#f0fdf4 !important; }
+.ans-inline > .ans-tag{ color:#047857; }
+
+#shapeLib{ max-width:210mm; margin:0 auto 14px; background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:12px 14px; font-family:var(--fa-font); }
+.lib-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:8px; }
+.lib-card{ border:1px solid #cbd5e1; border-radius:6px; padding:6px 8px; display:flex; flex-direction:column; gap:5px; align-items:center; font-size:12px; }
+.lib-card svg{ max-width:100%; height:auto; background:#fff; }
+.lib-card button{ font-family:var(--fa-font); font-size:11.5px; padding:2px 8px; cursor:pointer; }
+.pdf-page.page-frame{ box-shadow: inset 0 0 0 var(--frame-w) var(--frame-color), 0 4px 12px rgba(0,0,0,0.08); }
+  </style>
+</head>
+<body>
+  <div id="toastMsg" class="toast-msg"></div>
+
+  <!-- نوار ابزار اصلی -->
+  <div class="toolbar no-print">
+    <div>
+      <div class="toolbar-title">قالب هوشمند آزمون و پاسخ‌نامه تشریحی ریاضی — ویژه دبیر</div>
+      <div class="toolbar-hint">پروفایل درس را انتخاب کنید تا سربرگ، پایه، رشته و تنظیمات به‌صورت خودکار و هماهنگ در چاپ PDF و فایل Word اعمال شوند.</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <label class="toolbar-opt"><input type="checkbox" id="optSvg" checked /> شکل‌ها در Word به‌صورت SVG برداری</label>
+      <button type="button" class="btn btn-gray" onclick="toggleLib()">📐 کتابخانه شکل‌های دقیق</button>
+      <button type="button" class="btn" onclick="window.print()">🖨️ چاپ / ذخیره PDF</button>
+      <button type="button" class="btn btn-green" onclick="downloadWord()">📝 دانلود Word</button>
+    </div>
+  </div>
+
+  <!-- عرشه کنترل هوشمند (پروفایل دروس، مشخصات آزمون، اطلاعات دبیر، تنظیمات ظاهری و پشتیبان‌گیری) -->
+  <div class="control-deck no-print">
+
+    <!-- ۱. انتخاب پروفایل درس (در ابتدای تنظیمات) -->
+    <div class="profile-hero">
+      <div class="profile-hero-top">
+        <div class="profile-select-wrap">
+          <label for="profileSelect">
+            <span>📚 انتخاب پروفایل درس</span>
+            <span id="profileStatusBadge" class="profile-badge">پروفایل پیش‌فرض</span>
+          </label>
+          <select id="profileSelect"></select>
+        </div>
+        <div class="profile-actions">
+          <button type="button" class="btn btn-sm btn-outline" onclick="saveCurrentToProfile()" title="ذخیره تغییرات فعلی به‌عنوان پیش‌فرض این پروفایل">💾 ذخیره به‌عنوان پیش‌فرض پروفایل</button>
+          <button type="button" class="btn btn-sm btn-amber" onclick="resetCurrentProfile()" title="بازگردانی این پروفایل به تنظیمات اولیه">↺ بازگردانی پروفایل</button>
+          <button type="button" class="btn btn-sm btn-green" onclick="openCustomProfileModal()">➕ پروفایل سفارشی</button>
+        </div>
+      </div>
+      <div class="profile-meta-strip" id="profileMetaStrip">
+        <span>درس: <strong id="metaCourse">حسابان ۲</strong></span>
+        <span>پایه: <strong id="metaGrade">دوازدهم</strong></span>
+        <span>رشته: <strong id="metaMajor">ریاضی</strong></span>
+        <span>نوبت: <strong id="metaTerm">دی ماه</strong></span>
+        <span>مدت: <strong id="metaTime">۱۲۰ دقیقه</strong></span>
+        <span>بارم کل: <strong id="metaTotal">۲۰</strong></span>
+      </div>
+
+      <!-- فرم مدیریت پروفایل‌های سفارشی (باز/بسته شونده) -->
+      <div id="customProfileManager" class="custom-prof-box" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="color:#1e3a8a;font-size:13px;" id="customFormTitle">➕ تعریف پروفایل درس جدید (سفارشی)</strong>
+          <button type="button" class="btn btn-sm btn-gray" onclick="closeCustomProfileModal()">✕ بستن</button>
+        </div>
+        <input type="hidden" id="cp_editId" value="" />
+        <div class="s-grid-4">
+          <label>نام درس *<input type="text" id="cp_course" placeholder="مثلاً: ریاضی تکمیلی" /></label>
+          <label>پایه تحصیلی *<input type="text" id="cp_grade" placeholder="مثلاً: یازدهم" /></label>
+          <label>رشته تحصیلی *<input type="text" id="cp_major" placeholder="مثلاً: ریاضی / تجربی" /></label>
+          <label>عنوان نمایشی در فهرست<input type="text" id="cp_label" placeholder="خودکار از نام درس و پایه" /></label>
+          <label>مدت آزمون پیش‌فرض<input type="text" id="cp_time" placeholder="مثلاً: ۹۰ دقیقه" /></label>
+          <label>بارم کل پیش‌فرض<input type="text" id="cp_total" placeholder="مثلاً: ۲۰" /></label>
+          <label>نوبت امتحانی پیش‌فرض<input type="text" id="cp_term" placeholder="مثلاً: دی ماه / خرداد" /></label>
+          <label>نوع آزمون پیش‌فرض<input type="text" id="cp_examType" placeholder="مثلاً: هماهنگ / مستمر" /></label>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+          <button type="button" class="btn btn-sm btn-gray" onclick="clearCustomProfileForm()">پاک کردن فرم</button>
+          <button type="button" class="btn btn-sm btn-green" onclick="submitCustomProfile()">✓ ذخیره پروفایل سفارشی</button>
+        </div>
+        <div id="customProfilesListWrap" style="margin-top:10px;border-top:1px dashed #cbd5e1;padding-top:8px;">
+          <div style="font-size:12px;color:#475569;margin-bottom:4px;">پروفایل‌های سفارشی ذخیره‌شده شما:</div>
+          <div id="customProfilesList" class="custom-prof-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ۲. مشخصات اختصاصی آزمون جاری -->
+    <details class="panel-card" open>
+      <summary>
+        <span>📝 مشخصات اختصاصی آزمون جاری (قابل ویرایش مستقل بدون تغییر سایر پروفایل‌ها)</span>
+        <span style="font-size:11.5px;color:#475569;">تغییرات بلافاصله در سربرگ اعمال می‌شوند</span>
+      </summary>
+      <div class="panel-body">
+        <div class="s-grid-4">
+          <div class="s-title">مشخصات درس و رشته</div>
+          <label>نام درس<input type="text" id="ex_course" /></label>
+          <label>پایه تحصیلی
+            <select id="ex_grade">
+              <option value="دهم">دهم</option>
+              <option value="یازدهم">یازدهم</option>
+              <option value="دوازدهم">دوازدهم</option>
+              <option value="سایر">سایر (متن دلخواه در فیلد عنوان)</option>
+            </select>
+          </label>
+          <label>رشته تحصیلی
+            <select id="ex_major">
+              <option value="ریاضی">ریاضی</option>
+              <option value="ریاضی فیزیک">ریاضی فیزیک</option>
+              <option value="تجربی">تجربی</option>
+              <option value="علوم تجربی">علوم تجربی</option>
+              <option value="مشترک ریاضی و تجربی">مشترک ریاضی و تجربی</option>
+              <option value="ادبیات و علوم انسانی">ادبیات و علوم انسانی</option>
+              <option value="فنی و حرفه‌ای / کاردانش">فنی و حرفه‌ای / کاردانش</option>
+            </select>
+          </label>
+          <label>فصل / موضوع آزمون (اختیاری)<input type="text" id="ex_sub" placeholder="مثلاً: فصل ۱ تا ۳ یا نیم‌سال اول" /></label>
+
+          <div class="s-title">زمان‌بندی و نوع آزمون</div>
+          <label>سال تحصیلی<input type="text" id="ex_academicYear" placeholder="۱۴۰۶-۱۴۰۵" /></label>
+          <label>نوبت امتحانی
+            <select id="ex_term">
+              <option value="دی ماه">دی ماه</option>
+              <option value="خرداد ماه">خرداد ماه</option>
+              <option value="شهریور ماه">شهریور ماه</option>
+              <option value="نوبت اول">نوبت اول</option>
+              <option value="نوبت دوم">نوبت دوم</option>
+              <option value="آغازین">آغازین</option>
+              <option value="تکوینی / مستمر">تکوینی / مستمر</option>
+            </select>
+          </label>
+          <label>نوع آزمون / عنوان سربرگ
+            <select id="ex_examType">
+              <option value="">هماهنگ با نوبت امتحانی (سربرگ نمونه)</option>
+              <option value="آزمون پایانی نوبت اول">آزمون پایانی نوبت اول</option>
+              <option value="آزمون پایانی نوبت دوم">آزمون پایانی نوبت دوم</option>
+              <option value="آزمون مستمر">آزمون مستمر</option>
+              <option value="آزمون کلاسی">آزمون کلاسی</option>
+              <option value="آزمون جامع">آزمون جامع</option>
+            </select>
+          </label>
+          <label>مدت امتحان<input type="text" id="ex_time" placeholder="۱۲۰ دقیقه" /></label>
+
+          <div class="s-title">تاریخ و بارم‌بندی</div>
+          <label>تاریخ امتحان (متن شمسی)<input type="text" id="ex_date" placeholder="مثلاً: ۱۴۰۵/۱۰/۱۵" /></label>
+          <label>انتخابگر تاریخ (تبدیل خودکار به شمسی)<input type="date" id="ex_datePicker" /></label>
+          <label>بارم کل (خالی = محاسبه خودکار از جدول)<input type="text" id="ex_total" placeholder="۲۰" /></label>
+          <label>تعداد سؤالات (خالی = شمارش خودکار)<input type="text" id="ex_count" placeholder="خودکار" /></label>
+
+          <div class="s-title">اجزای کادر سربرگ و مشخصات دانش‌آموز</div>
+          <label class="chk"><input type="checkbox" id="ex_showStudentBox" /> نمایش کادر نام، نام خانوادگی و نام پدر</label>
+          <label class="chk"><input type="checkbox" id="ex_showGradingRow" /> نمایش نوار نام دبیر، نمره به عدد/حروف و امضا</label>
+          <label class="chk"><input type="checkbox" id="ex_showStamp" /> نمایش جای «( مهر آموزشگاه )» در سربرگ</label>
+          <label class="chk"><input type="checkbox" id="ex_showMotto" /> نمایش جمله انگیزشی پایانی صفحه</label>
+        </div>
+      </div>
+    </details>
+
+    <!-- ۳. اطلاعات دبیر و مشخصات سربرگ (مشترک در تمام پروفایل‌ها) -->
+    <details class="panel-card">
+      <summary>
+        <span>👩‍🏫 اطلاعات دبیر و مشخصات سربرگ (ثابت و مشترک در همه پروفایل‌ها)</span>
+        <span style="font-size:11.5px;color:#475569;">برگرفته از سربرگ رسمی شما — قابل ویرایش</span>
+      </summary>
+      <div class="panel-body">
+        <div class="s-grid">
+          <label>عبارت بالای سربرگ<input type="text" id="tc_basmalah" /></label>
+          <label>اداره کل آموزش و پرورش<input type="text" id="tc_provinceOrg" /></label>
+          <label>نام منطقه / اداره آموزش و پرورش<input type="text" id="tc_districtOrg" /></label>
+          <label>نام واحد آموزشی (مدرسه)<input type="text" id="tc_school" /></label>
+          <label>نام و نام خانوادگی دبیر / طراح<input type="text" id="tc_teacherName" /></label>
+          <label>سمت / عنوان سازمانی (اختیاری)<input type="text" id="tc_roleTitle" placeholder="مثلاً: دبیر ریاضی / سرگروه آموزشی" /></label>
+          <label>لینک کانال / شناسه ارتباطی (اختیاری)<input type="text" id="tc_channel" placeholder="در صورت خالی بودن نمایش داده نمی‌شود" /></label>
+          <label>جمله انگیزشی / پاورقی پایان آزمون<input type="text" id="tc_motto" /></label>
+          <label>متن جای مهر آموزشگاه<input type="text" id="tc_stampText" /></label>
+        </div>
+        <div class="panel-footer-bar">
+          <span style="font-size:11.8px;color:#475569;">تغییرات این بخش به‌صورت خودکار ذخیره می‌شوند و با تغییر درس یا پروفایل تغییر نمی‌کنند.</span>
+          <button type="button" class="btn btn-sm btn-gray" onclick="resetTeacherInfo()">↺ بازگردانی اطلاعات دبیر به مقادیر اولیه سربرگ</button>
+        </div>
+      </div>
+    </details>
+
+    <!-- ۴. تنظیمات ظاهری، پاسخ‌نامه و پشتیبان‌گیری JSON -->
+    <details class="panel-card">
+      <summary>
+        <span>⚙️ تنظیمات خروجی، پاسخ‌نامه تشریحی، فونت، کادر و پشتیبان‌گیری (JSON)</span>
+        <span style="font-size:11.5px;color:#475569;">حفظ کامل امکانات قالب مادر</span>
+      </summary>
+      <div class="panel-body">
+        <div class="s-grid">
+          <div class="s-title">محل پاسخ تشریحی و فضای پاسخ</div>
+          <label>پاسخ تشریحی
+            <select id="s_answerMode">
+              <option value="end">انتهای فایل — پاسخ‌برگ جدا</option>
+              <option value="beside">کنار هر سؤال (زیر همان سؤال)</option>
+              <option value="none">بدون پاسخ (فقط برگه سؤال)</option>
+            </select>
+          </label>
+          <label class="chk"><input type="checkbox" id="s_lines"> خطوط جای پاسخ دانش‌آموز (با پاسخ کنار سؤال خودکار حذف می‌شود)</label>
+          <div></div>
+
+          <div class="s-title">فونت و چارچوب</div>
+          <label>فونت متن (صفحه و Word)
+            <select id="s_font">
+              <option value="B Zar">B Zar</option>
+              <option value="B Nazanin">B Nazanin</option>
+              <option value="B Mitra">B Mitra</option>
+              <option value="B Lotus">B Lotus</option>
+              <option value="B Yekan">B Yekan</option>
+              <option value="B Titr">B Titr</option>
+              <option value="Vazirmatn">Vazirmatn</option>
+              <option value="Tahoma">Tahoma</option>
+              <option value="Times New Roman">Times New Roman</option>
+            </select>
+          </label>
+          <label>اندازه متن
+            <select id="s_ts">
+              <option value="0.92">کوچک (۱۲)</option>
+              <option value="1">معمولی (۱۳)</option>
+              <option value="1.08">بزرگ (۱۴)</option>
+            </select>
+          </label>
+          <label>ضخامت چارچوب جدول‌ها
+            <select id="s_frameW">
+              <option value="1">نازک</option>
+              <option value="1.5">معمولی</option>
+              <option value="2.5">ضخیم</option>
+            </select>
+          </label>
+          <label>رنگ چارچوب<input type="color" id="s_frameColor"></label>
+          <label class="chk"><input type="checkbox" id="s_pageFrame"> کادر دور کل صفحه</label>
+          <div></div>
+
+          <div class="s-title">پشتیبان‌گیری و انتقال تنظیمات (JSON)</div>
+          <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn btn-sm btn-green" onclick="exportBackupJson()">⬇️ دانلود فایل پشتیبان (JSON)</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="document.getElementById('importJsonInput').click()">⬆️ بازیابی از فایل پشتیبان (JSON)</button>
+              <input type="file" id="importJsonInput" accept=".json,application/json" hidden onchange="importBackupJson(event)" />
+            </div>
+            <button type="button" class="btn btn-sm btn-gray" onclick="resetLookSettings()">↺ بازگردانی تنظیمات ظاهری</button>
+          </div>
+          <div class="s-note">در Word، فرمول‌ها معادله بومی (OMML) هستند و کسرها خودکار روی خط متن تراز می‌شوند. اگر MathType دارید: Convert Equations. شکل‌ها با رنگ‌ها و برچسب‌های دقیق به‌صورت SVG/PNG قرار می‌گیرند.</div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- کتابخانه شکل‌های دقیق (حفظ کامل) -->
+  <section id="shapeLib" hidden class="no-print">
+    <strong>📐 کتابخانه شکل‌های دقیق (استاندارد: چندضلعی آبی #1e3a8a با پر #eff6ff — زاویه و نقطه ویژه قرمز #dc2626 — سبز #059669 و نارنجی #d97706 برای شکل‌های دوم/سوم — برچسب رأس‌ها Times New Roman ایتالیک — اعداد B Nazanin)</strong>
+    <div class="lib-grid"><div class="lib-card"><div>شکل ۱ — متوازی‌الاضلاع با نقاط وسط اضلاع و دو خط رنگی</div><svg width="169.56" height="86" viewBox="0 0 169.56 86" preserveAspectRatio="xMidYMid meet">
+<polygon points="44,16 144,16 116,70 16,70" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.7"/>
+<line x1="94" y1="16" x2="116" y2="70" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="44" y1="16" x2="66" y2="70" stroke="#059669" stroke-width="1.6"/>
+<circle cx="44" cy="16" r="2.2" fill="#1e3a8a"/>
+<circle cx="94" cy="16" r="2.4" fill="#dc2626"/>
+<circle cx="144" cy="16" r="2.2" fill="#1e3a8a"/>
+<circle cx="116" cy="70" r="2.2" fill="#1e3a8a"/>
+<circle cx="66" cy="70" r="2.4" fill="#059669"/>
+<circle cx="16" cy="70" r="2.2" fill="#1e3a8a"/>
+<text x="39.56" y="14" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">A</text>
+<text x="96.56" y="12" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#b91c1c">M</text>
+<text x="155.56" y="16" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">B</text>
+<text x="127.56" y="81" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">C</text>
+<text x="68.56" y="83" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#047857">N</text>
+<text x="11.56" y="74" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">D</text>
+</svg><button type="button" onclick="copySvg(this)">کپی کد SVG</button></div><div class="lib-card"><div>شکل ۲ — چهار شکل برای تشخیص تشابه (مثلث متساوی‌الاضلاع و ذوزنقه)</div><svg width="318.56" height="78" viewBox="0 0 318.56 78" preserveAspectRatio="xMidYMid meet">
+<polygon points="34,16 12,56 56,56" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+<line x1="20" y1="34" x2="26" y2="38" stroke="#1e3a8a" stroke-width="1.3"/>
+<line x1="48" y1="34" x2="42" y2="38" stroke="#1e3a8a" stroke-width="1.3"/>
+<text x="19.56" y="38" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#0f172a">۳</text>
+<text x="57.56" y="38" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#0f172a">۳</text>
+<text x="38.56" y="70" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#0f172a">۳</text>
+<polygon points="88,26 72,56 104,56" fill="#fef3c7" fill-opacity="0.75" stroke="#d97706" stroke-width="1.6"/>
+<line x1="77" y1="39" x2="83" y2="43" stroke="#d97706" stroke-width="1.3"/>
+<line x1="99" y1="39" x2="93" y2="43" stroke="#d97706" stroke-width="1.3"/>
+<text x="75.56" y="42" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b45309">۲</text>
+<text x="109.56" y="42" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b45309">۲</text>
+<text x="92.56" y="70" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b45309">۲</text>
+<polygon points="148,26 176,26 190,56 134,56" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+<polyline points="159,23 164,26 159,29" fill="none" stroke="#059669" stroke-width="1.3"/>
+<polyline points="163,23 168,26 163,29" fill="none" stroke="#059669" stroke-width="1.3"/>
+<polyline points="159,53 164,56 159,59" fill="none" stroke="#059669" stroke-width="1.3"/>
+<polyline points="163,53 168,56 163,59" fill="none" stroke="#059669" stroke-width="1.3"/>
+<text x="166.56" y="21" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#047857">۳</text>
+<text x="138.56" y="43" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#047857">۲</text>
+<text x="194.56" y="43" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#047857">۲</text>
+<text x="166.56" y="70" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#047857">۴</text>
+<polygon points="236,18 282,18 302,56 216,56" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<polyline points="256,15 261,18 256,21" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="260,15 265,18 260,21" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="256,53 261,56 256,59" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+<polyline points="260,53 265,56 260,59" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+<text x="263.56" y="13" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b91c1c">۴</text>
+<text x="222.56" y="39" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b91c1c">۳</text>
+<text x="304.56" y="39" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b91c1c">۳</text>
+<text x="263.56" y="70" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b91c1c">۵</text>
+</svg><button type="button" onclick="copySvg(this)">کپی کد SVG</button></div><div class="lib-card"><div>شکل ۳ — مستطیل با قطر و عمود (مثلث‌های متشابه)</div><svg width="164" height="90" viewBox="0 0 164 90" preserveAspectRatio="xMidYMid meet">
+<rect x="28" y="14" width="104" height="58" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.7"/>
+<line x1="28" y1="72" x2="132" y2="14" stroke="#059669" stroke-width="1.6"/>
+<line x1="28" y1="14" x2="62.2" y2="52.9" stroke="#dc2626" stroke-width="1.7"/>
+<polyline points="56.5,56.1 53.3,50.5 58.9,47.3" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+<circle cx="28" cy="14" r="2.2" fill="#1e3a8a"/>
+<circle cx="132" cy="14" r="2.2" fill="#1e3a8a"/>
+<circle cx="132" cy="72" r="2.2" fill="#1e3a8a"/>
+<circle cx="28" cy="72" r="2.2" fill="#1e3a8a"/>
+<circle cx="62.2" cy="52.9" r="2.3" fill="#dc2626"/>
+<text x="22.56" y="18" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">A</text>
+<text x="144.56" y="18" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">B</text>
+<text x="144.56" y="76" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">C</text>
+<text x="22.56" y="76" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">D</text>
+<text x="71.56" y="65" font-size="11" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#b91c1c">E</text>
+<text x="147.56" y="47" font-size="11.5" font-family="B Nazanin" font-weight="bold" fill="#1e3a8a">۶</text>
+<text x="84.56" y="85" font-size="11.5" font-family="B Nazanin" font-weight="bold" fill="#1e3a8a">۸</text>
+</svg><button type="button" onclick="copySvg(this)">کپی کد SVG</button></div><div class="lib-card"><div>شکل ۴ — چهارضلعی با نقطه M وسط پاره‌خط</div><svg width="179.56" height="82" viewBox="0 0 179.56 82" preserveAspectRatio="xMidYMid meet">
+<polygon points="44,14 22,42 88,42" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.65"/>
+<polygon points="88,42 154,42 132,70" fill="#fef3c7" fill-opacity="0.7" stroke="#1e3a8a" stroke-width="1.65"/>
+<line x1="44" y1="14" x2="132" y2="70" stroke="#059669" stroke-width="1.55"/>
+<line x1="22" y1="42" x2="154" y2="42" stroke="#1e3a8a" stroke-width="1.65"/>
+<polyline points="40,19 45,23 49,17" fill="none" stroke="#dc2626" stroke-width="1.35"/>
+<polyline points="127,67 131,61 136,65" fill="none" stroke="#dc2626" stroke-width="1.35"/>
+<circle cx="44" cy="14" r="2.2" fill="#1e3a8a"/>
+<circle cx="22" cy="42" r="2.2" fill="#1e3a8a"/>
+<circle cx="88" cy="42" r="2.5" fill="#dc2626"/>
+<circle cx="154" cy="42" r="2.2" fill="#1e3a8a"/>
+<circle cx="132" cy="70" r="2.2" fill="#1e3a8a"/>
+<text x="42.56" y="12" font-size="11" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">A</text>
+<text x="17.56" y="45" font-size="11" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">B</text>
+<text x="89.56" y="54" font-size="11" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#b91c1c">M</text>
+<text x="165.56" y="45" font-size="11" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">D</text>
+<text x="144.56" y="76" font-size="11" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">C</text>
+</svg><button type="button" onclick="copySvg(this)">کپی کد SVG</button></div><div class="lib-card"><div>شکل ۵ — دو مثلث هم‌نهشت با نقطه وسط E</div><svg width="176" height="80" viewBox="0 0 176 80" preserveAspectRatio="xMidYMid meet">
+<polygon points="28,16 28,44 88,44" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.65"/>
+<polygon points="88,44 148,44 148,72" fill="#fef3c7" fill-opacity="0.7" stroke="#1e3a8a" stroke-width="1.65"/>
+<line x1="28" y1="16" x2="148" y2="72" stroke="#059669" stroke-width="1.55"/>
+<line x1="28" y1="44" x2="148" y2="44" stroke="#1e3a8a" stroke-width="1.65"/>
+<circle cx="28" cy="16" r="2.2" fill="#1e3a8a"/>
+<circle cx="28" cy="44" r="2.2" fill="#1e3a8a"/>
+<circle cx="88" cy="44" r="2.5" fill="#dc2626"/>
+<circle cx="148" cy="44" r="2.2" fill="#1e3a8a"/>
+<circle cx="148" cy="72" r="2.2" fill="#1e3a8a"/>
+<text x="22.56" y="20" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">A</text>
+<text x="22.56" y="48" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">B</text>
+<text x="91.56" y="37" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#b91c1c">E</text>
+<text x="160.56" y="47" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">C</text>
+<text x="160.56" y="75" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">D</text>
+</svg><button type="button" onclick="copySvg(this)">کپی کد SVG</button></div><div class="lib-card"><div>شکل ۶ — مثلث متساوی‌الساقین با نقطه M روی نیم‌ساز</div><svg width="147.56" height="84" viewBox="0 0 147.56 84" preserveAspectRatio="xMidYMid meet">
+<polygon points="73,14 24,72 122,72" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.65"/>
+<line x1="73" y1="14" x2="73" y2="72" stroke="#059669" stroke-width="1.5" stroke-dasharray="4,2.5"/>
+<line x1="73" y1="45" x2="24" y2="72" stroke="#dc2626" stroke-width="1.65"/>
+<line x1="73" y1="45" x2="122" y2="72" stroke="#dc2626" stroke-width="1.65"/>
+<circle cx="73" cy="14" r="2.2" fill="#1e3a8a"/>
+<circle cx="24" cy="72" r="2.2" fill="#1e3a8a"/>
+<circle cx="122" cy="72" r="2.2" fill="#1e3a8a"/>
+<circle cx="73" cy="45" r="2.5" fill="#dc2626"/>
+<text x="76.56" y="11" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">A</text>
+<text x="19.56" y="75" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">B</text>
+<text x="133.56" y="75" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">C</text>
+<text x="65.56" y="46" font-size="11" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#b91c1c">M</text>
+<text x="80.12" y="29" font-size="9.5" font-family="B Nazanin" font-weight="bold" fill="#047857">۱</text>
+<text x="91.12" y="29" font-size="9.5" font-family="B Nazanin" font-weight="bold" fill="#047857">۲</text>
+</svg><button type="button" onclick="copySvg(this)">کپی کد SVG</button></div><div class="lib-card"><div>شکل ۷ — دو مثلث هم‌نهشت ABM و MCD (ض‌زض)</div><svg width="166.56" height="86" viewBox="0 0 166.56 86" preserveAspectRatio="xMidYMid meet">
+<polygon points="24,16 24,44 82,44" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.65"/>
+<polygon points="82,44 140,44 140,72" fill="#fef3c7" fill-opacity="0.7" stroke="#1e3a8a" stroke-width="1.65"/>
+<line x1="24" y1="16" x2="140" y2="72" stroke="#059669" stroke-width="1.55"/>
+<line x1="24" y1="44" x2="140" y2="44" stroke="#1e3a8a" stroke-width="1.65"/>
+<polyline points="24,38 30,38 30,44" fill="none" stroke="#dc2626" stroke-width="1.35"/>
+<polyline points="134,44 134,50 140,50" fill="none" stroke="#dc2626" stroke-width="1.35"/>
+<path d="M 70,38 A 14,14 0 0,0 68,44" fill="none" stroke="#dc2626" stroke-width="1.35"/>
+<path d="M 94,50 A 14,14 0 0,0 96,44" fill="none" stroke="#dc2626" stroke-width="1.35"/>
+<circle cx="24" cy="16" r="2.2" fill="#1e3a8a"/>
+<circle cx="24" cy="44" r="2.2" fill="#1e3a8a"/>
+<circle cx="82" cy="44" r="2.5" fill="#dc2626"/>
+<circle cx="140" cy="44" r="2.2" fill="#1e3a8a"/>
+<circle cx="140" cy="72" r="2.2" fill="#1e3a8a"/>
+<text x="19.56" y="19" font-size="11" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">B</text>
+<text x="19.56" y="47" font-size="11" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">A</text>
+<text x="86.56" y="36" font-size="11" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#b91c1c">M</text>
+<text x="152.56" y="47" font-size="11" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">C</text>
+<text x="152.56" y="75" font-size="11" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">D</text>
+<text x="76.12" y="42" font-size="9.5" font-family="B Nazanin" font-weight="bold" fill="#dc2626">۱</text>
+<text x="112.12" y="53" font-size="9.5" font-family="B Nazanin" font-weight="bold" fill="#dc2626">۲</text>
+</svg><button type="button" onclick="copySvg(this)">کپی کد SVG</button></div><div class="lib-card"><div>شکل ۸ — زاویه‌های دور نقطه O</div><svg width="154.12" height="84" viewBox="0 0 154.12 84" preserveAspectRatio="xMidYMid meet">
+<line x1="60" y1="66" x2="122" y2="66" stroke="#1e3a8a" stroke-width="1.7"/>
+<polygon points="122,66 116,63 116,69" fill="#1e3a8a"/>
+<line x1="60" y1="66" x2="60" y2="14" stroke="#1e3a8a" stroke-width="1.7"/>
+<polygon points="60,14 57,20 63,20" fill="#1e3a8a"/>
+<line x1="60" y1="66" x2="104" y2="26" stroke="#059669" stroke-width="1.65"/>
+<polygon points="104,26 97,28 101,32" fill="#059669"/>
+<line x1="60" y1="66" x2="24" y2="24" stroke="#dc2626" stroke-width="1.65"/>
+<polygon points="24,24 26,31 30,27" fill="#dc2626"/>
+<polyline points="60,57 69,57 69,66" fill="none" stroke="#1e3a8a" stroke-width="1.3"/>
+<path d="M 48,52 A 18,18 0 0,1 60,48" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+<path d="M 73,54 A 18,18 0 0,1 78,66" fill="none" stroke="#059669" stroke-width="1.4"/>
+<circle cx="60" cy="66" r="2.3" fill="#0f172a"/>
+<text x="71.12" y="79" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">O</text>
+<text x="132.56" y="70" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#1e3a8a">t</text>
+<text x="114.56" y="25" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#047857">z</text>
+<text x="71.12" y="11" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#1e3a8a">y</text>
+<text x="30.12" y="22" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#b91c1c">x</text>
+</svg><button type="button" onclick="copySvg(this)">کپی کد SVG</button></div><div class="lib-card"><div>شکل ۹ — مثلث قائم‌الزاویه با زاویه ۳۰° (استاندارد پایه)</div><svg width="150" height="92" viewBox="0 0 150 92" preserveAspectRatio="xMidYMid meet">
+<polygon points="30,14 30,72 130,72" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.65"/>
+<polyline points="30,66 36,66 36,72" fill="none" stroke="#dc2626" stroke-width="1.35"/>
+<path d="M 112,72 A 18,18 0 0,1 114.4,63" fill="none" stroke="#dc2626" stroke-width="1.35"/>
+<circle cx="30" cy="14" r="2.2" fill="#1e3a8a"/><circle cx="30" cy="72" r="2.2" fill="#1e3a8a"/><circle cx="130" cy="72" r="2.2" fill="#1e3a8a"/>
+<text x="19.56" y="16" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">A</text>
+<text x="20.56" y="85" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">B</text>
+<text x="134.56" y="80" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">C</text>
+<text x="92" y="67" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b91c1c">۳۰°</text>
+</svg><button type="button" onclick="copySvg(this)">کپی کد SVG</button></div></div>
+  </section>
+
+  <!--
+  ================= راهنمای نگارش سؤال جدید (فقط برای طراح؛ چاپ نمی‌شود) =================
+  ▪ هر سؤال یک ردیف <tr data-q="شماره"> در #examBody است: ستون ردیف، ستون شرح (.col-desc)، ستون بارم.
+  ▪ پاسخ تشریحی هر سؤال: داخل همان .col-desc به‌صورت <div class="ans-src" hidden>…</div> نوشته می‌شود؛
+    خودکار یا در پاسخ‌برگ پایانی یا کنار سؤال قرار می‌گیرد (طبق تنظیمات).
+  ▪ عبارت ریاضی چپ‌به‌راست با جای پاسخ در سمت راست:
+    <div class="math-line"><div class="ml-expr"><span class="mt">…</span></div><div class="ml-ans"></div></div>
+  ▪ کسر: <span class="mt-frac"><span>صورت</span><span>مخرج</span></span> داخل <span class="mt"> (خودکار روی خط متن تراز می‌شود)
+  ▪ شکل کنار متن: .q-flex > .q-text + .q-fig > svg (از «کتابخانه شکل‌های دقیق»؛ فقط با ویژگی‌های SVG، بدون CSS)
+  ===========================================================================================
+  -->
+
+  <div id="pdf-wrapper">
+    <!-- صفحه سؤالات آزمون -->
+    <div class="pdf-page" data-sec="exam"><div class="page-content">
+
+      <!-- سربرگ رسمی هماهنگ با نمونه آزمون شما -->
+      <div class="header-box-wrap">
+        <table class="header-table" data-role="header">
+          <colgroup>
+            <col style="width:28%;"/>
+            <col style="width:44%;"/>
+            <col style="width:28%;"/>
+          </colgroup>
+          <tr>
+            <!-- ستون راست در RTL: مشخصات دانش‌آموز + پایه و رشته + مهر آموزشگاه -->
+            <td style="width:28%;">
+              <div data-vis="studentBox">
+                نام : ..............................<br>
+                نام خانوادگی : ..................<br>
+                نام پدر : ...........................
+              </div>
+              <div>پایه : <span data-h="grade"></span></div>
+              <div>رشته تحصیلی : <span data-h="major"></span></div>
+              <div class="header-stamp" data-vis="stamp"><span data-h="stampText"></span></div>
+            </td>
+
+            <!-- ستون وسط: باسمه تعالی + سازمان و مدرسه + سال تحصیلی -->
+            <td class="header-center" style="width:44%;">
+              <div style="font-size:13.2px;color:#000;" data-h="basmalah"></div>
+              <div style="font-size:13px;color:#000;" data-h="provinceOrg"></div>
+              <div style="font-size:12.8px;color:#000;" data-h="districtOrg"></div>
+              <div style="font-size:12.8px;color:#000;" data-h="school"></div>
+              <div style="font-size:12.5px;color:#000;">سال تحصیلی : <span data-h="academicYear"></span></div>
+              <div style="font-size:12px;color:#1e3a8a;" data-vis="subLine"><span data-h="sub"></span></div>
+              <div style="font-size:11.8px;" data-vis="channelLine">کانال: <a href="#" target="_blank" rel="noopener noreferrer" class="header-link" data-h-link="channel"></a></div>
+            </td>
+
+            <!-- ستون چپ در RTL: نوبت امتحانی، تاریخ، نام درس، مدت امتحان، نام طراح -->
+            <td style="width:28%;">
+              <div>نوبت امتحانی : <span data-h="term"></span></div>
+              <div data-vis="examTypeLine">نوع آزمون : <span data-h="examType"></span></div>
+              <div>تاریخ امتحان : <span data-h="date"></span></div>
+              <div>نام درس : <span data-h="course"></span></div>
+              <div>مدت امتحان : <span data-h="time"></span></div>
+              <div>نام طراح : <span data-h="teacherName"></span><span data-vis="roleTitleSpan"> (<span data-h="roleTitle"></span>)</span></div>
+            </td>
+          </tr>
+
+          <!-- ردیف دوم سربرگ: نام دبیر، نمره به عدد و حروف، تاریخ و امضا (مطابق نمونه) -->
+          <tr class="grading-row" data-vis="gradingRow">
+            <td>نام و نام خانوادگی دبیر: <span data-h="teacherName"></span><br>تاریخ و امضا:</td>
+            <td>نمره به عدد:<br>نمره به حروف:</td>
+            <td>تعداد سؤالات: <span data-h="count"></span><br>بارم کل: <span data-h="total"></span></td>
+          </tr>
+
+          <!-- ردیف سوم: تعداد صفحات (مطابق نوار بالای جدول سؤالات نمونه) -->
+          <tr class="meta-strip-row">
+            <td colspan="3" style="text-align:center !important;">
+              تعداد صفحات : <span class="pg-t"></span> &nbsp;|&nbsp; صفحه <span class="pg-n"></span> از <span class="pg-t"></span> &nbsp;|&nbsp; بارم کل : <span data-h="total"></span> نمره
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- جدول سؤالات آزمون -->
+      <div class="questions-box-wrap">
+        <table class="questions-table" data-role="questions" id="examTable">
+          <colgroup><col style="width:7%;"/><col style="width:84%;"/><col style="width:9%;"/></colgroup>
+          <thead>
+            <tr>
+              <th class="col-row">ردیف</th>
+              <th class="col-desc" style="text-align:center !important;color:#000;">شرح سؤالات درس <span data-h="course"></span> (<span data-h="grade"></span> <span data-h="major"></span>)</th>
+              <th class="col-score">بارم</th>
+            </tr>
+          </thead>
+          <tbody id="examBody">
+            <tr class="chapter-banner"><td colspan="3">با دقت بخوانید و به سؤالات زیر پاسخ دهید</td></tr>
+            <tr data-q="۱">
+              <td class="col-row"><span class="mt"><span class="num">۱</span></span></td>
+              <td class="col-desc">
+                <div class="q-title-line">حاصل هر عبارت را به ساده‌ترین شکل بنویسید. <span class="pts-note">(هر قسمت ۱ نمره)</span></div>
+                <div class="subparts-wrap">
+                  <div class="subpart-item"><div class="subpart-head"><span class="subpart-title-badge">الف)</span></div><div class="math-line"><div class="ml-expr"><span class="mt"><span class="mt-frac"><span><span class="num">۱</span></span><span><span class="num">۲</span></span></span><span class="sym">+</span><span class="mt-frac"><span><span class="num">۳</span></span><span><span class="num">۴</span></span></span><span class="sym">=</span></span></div><div class="ml-ans"></div></div></div>
+                  <div class="subpart-item"><div class="subpart-head"><span class="subpart-title-badge">ب)</span></div><div class="math-line"><div class="ml-expr"><span class="mt"><span class="mt-frac"><span><span class="num">۲</span></span><span><span class="num">۳</span></span></span><span class="sym">×</span><span class="mt-frac"><span><span class="num">۹</span></span><span><span class="num">۴</span></span></span><span class="sym">=</span></span></div><div class="ml-ans"></div></div></div>
+                  <div class="subpart-item"><div class="subpart-head"><span class="subpart-title-badge">ج)</span></div><div class="math-line"><div class="ml-expr"><span class="mt">(<span class="sym">−</span><span class="num">۲</span>)<sup><span class="num">۳</span></sup><span class="sym">+</span><span class="num">۵</span><sup><span class="num">۰</span></sup><span class="sym">=</span></span></div><div class="ml-ans"></div></div></div>
+                </div>
+                <div class="ans-src" hidden><strong>الف)</strong> مخرج مشترک ۴ است: <span class="sub-pts">۰/۲۵</span><div class="math-center"><span class="mt"><span class="mt-frac"><span><span class="num">۱</span></span><span><span class="num">۲</span></span></span><span class="sym">+</span><span class="mt-frac"><span><span class="num">۳</span></span><span><span class="num">۴</span></span></span><span class="sym">=</span><span class="mt-frac"><span><span class="num">۲</span></span><span><span class="num">۴</span></span></span><span class="sym">+</span><span class="mt-frac"><span><span class="num">۳</span></span><span><span class="num">۴</span></span></span><span class="sym">=</span><span class="mt-frac"><span><span class="num">۵</span></span><span><span class="num">۴</span></span></span></span></div>
+                <strong>ب)</strong> ضرب صورت‌ها و مخرج‌ها و ساده کردن: <span class="sub-pts">۰/۲۵</span><div class="math-center"><span class="mt"><span class="mt-frac"><span><span class="num">۲</span></span><span><span class="num">۳</span></span></span><span class="sym">×</span><span class="mt-frac"><span><span class="num">۹</span></span><span><span class="num">۴</span></span></span><span class="sym">=</span><span class="mt-frac"><span><span class="num">۱۸</span></span><span><span class="num">۱۲</span></span></span><span class="sym">=</span><span class="mt-frac"><span><span class="num">۳</span></span><span><span class="num">۲</span></span></span></span></div>
+                <strong>ج)</strong> توان فرد عدد منفی، منفی می‌شود و هر عدد غیرصفر به توان صفر برابر یک است: <span class="sub-pts">۰/۲۵</span><div class="math-center"><span class="mt">(<span class="sym">−</span><span class="num">۲</span>)<sup><span class="num">۳</span></sup><span class="sym">+</span><span class="num">۵</span><sup><span class="num">۰</span></sup><span class="sym">=</span><span class="sym">−</span><span class="num">۸</span><span class="sym">+</span><span class="num">۱</span><span class="sym">=</span><span class="sym">−</span><span class="num">۷</span></span></div></div>
+              </td>
+              <td class="col-score"><span class="mt"><span class="num">۳</span></span></td>
+            </tr>
+            <tr data-q="۲">
+              <td class="col-row"><span class="mt"><span class="num">۲</span></span></td>
+              <td class="col-desc">
+                <div class="q-title-line">درستی یا نادرستی هر جمله را مشخص کنید. <span class="pts-note">(هر قسمت ۱ نمره)</span></div>
+                <div class="subparts-wrap">
+                  <div class="subpart-item"><div class="subpart-head"><span class="subpart-title-badge">الف)</span> مجموع زاویه‌های داخلی هر مثلث برابر <span class="mt"><span class="num">۱۸۰</span><sup><span class="sym mt-deg">°</span></sup></span> است. ...............</div></div>
+                  <div class="subpart-item"><div class="subpart-head"><span class="subpart-title-badge">ب)</span> در مثلث <span class="mt"><span class="mt-tri"><span class="mt-tri-sym">Δ</span><span class="mt-tri-letters"><span class="var">ABC</span></span></span></span> اگر <span class="mt"><span class="var">Â</span><span class="sym">=</span><span class="num">۹۰</span><sup><span class="sym mt-deg">°</span></sup></span> باشد، ضلع <span class="mt"><span class="var">BC</span></span> بزرگ‌ترین ضلع است. ...............</div></div>
+                  <div class="subpart-item"><div class="subpart-head"><span class="subpart-title-badge">ج)</span> هر دو مثلث متشابه، هم‌نهشت نیز هستند. ...............</div></div>
+                </div>
+                <div class="ans-src" hidden><strong>الف) درست.</strong> <span class="sub-pts">۰/۲۵</span><br><strong>ب) درست</strong> — ضلع روبه‌رو به زاویه قائمه (وتر) بزرگ‌ترین ضلع است. <span class="sub-pts">۰/۲۵</span><br><strong>ج) نادرست</strong> — مثلث‌های متشابه فقط هم‌شکل‌اند و لزوماً هم‌اندازه نیستند. <span class="sub-pts">۰/۵</span></div>
+              </td>
+              <td class="col-score"><span class="mt"><span class="num">۳</span></span></td>
+            </tr>
+            <tr data-q="۳">
+              <td class="col-row"><span class="mt"><span class="num">۳</span></span></td>
+              <td class="col-desc">
+                <div class="q-title-line">گزینه درست را انتخاب کنید. <span class="pts-note">(هر قسمت ۲ نمره)</span></div>
+                <div class="subparts-wrap">
+                  <div class="subpart-item"><div class="subpart-head"><span class="subpart-title-badge">*</span> اگر نسبت تشابه دو مثلث <span class="mt"><span class="mt-frac"><span><span class="num">۲</span></span><span><span class="num">۳</span></span></span></span> و ضلع مثلث بزرگ‌تر <span class="mt"><span class="num">۱۵</span><span class="var">cm</span></span> باشد، ضلع متناظر در مثلث کوچک‌تر چند سانتی‌متر است؟</div>
+                  <div class="options-row-4"><div>۱) <span class="mt"><span class="num">۱۲</span></span></div><div>۲) <span class="mt"><span class="num">۱۰</span></span></div><div>۳) <span class="mt"><span class="num">۲۲/۵</span></span></div><div>۴) <span class="mt"><span class="num">۱۳/۵</span></span></div></div></div>
+                  <div class="subpart-item"><div class="subpart-head"><span class="subpart-title-badge">**</span> کدام کسر با <span class="mt"><span class="mt-frac"><span><span class="num">۶</span></span><span><span class="num">۸</span></span></span></span> برابر است؟</div>
+                  <div class="options-row-4"><div>۱) <span class="mt"><span class="mt-frac"><span><span class="num">۳</span></span><span><span class="num">۴</span></span></span></span></div><div>۲) <span class="mt"><span class="mt-frac"><span><span class="num">۲</span></span><span><span class="num">۳</span></span></span></span></div><div>۳) <span class="mt"><span class="mt-frac"><span><span class="num">۴</span></span><span><span class="num">۵</span></span></span></span></div><div>۴) <span class="mt"><span class="mt-frac"><span><span class="num">۶</span></span><span><span class="num">۷</span></span></span></span></div></div></div>
+                </div>
+                <div class="ans-src" hidden><strong>*</strong> ضلع کوچک‌تر = نسبت تشابه × ضلع بزرگ‌تر: <span class="sub-pts">۱</span><div class="math-center"><span class="mt"><span class="mt-frac"><span><span class="num">۲</span></span><span><span class="num">۳</span></span></span><span class="sym">×</span><span class="num">۱۵</span><span class="sym">=</span><span class="num">۱۰</span><span class="var">cm</span></span></div><strong>گزینه ۲</strong> درست است. <span class="sub-pts">۱</span><br>
+                <strong>**</strong> با تقسیم صورت و مخرج بر ۲: <span class="sub-pts">۱</span><div class="math-center"><span class="mt"><span class="mt-frac"><span><span class="num">۶</span></span><span><span class="num">۸</span></span></span><span class="sym">=</span><span class="mt-frac"><span><span class="num">۳</span></span><span><span class="num">۴</span></span></span></span></div><strong>گزینه ۱</strong> درست است. <span class="sub-pts">۱</span></div>
+              </td>
+              <td class="col-score"><span class="mt"><span class="num">۴</span></span></td>
+            </tr>
+            <tr data-q="۴">
+              <td class="col-row"><span class="mt"><span class="num">۴</span></span></td>
+              <td class="col-desc">
+                <div class="q-flex"><div class="q-text">
+                <div class="q-title-line">در شکل مقابل <span class="mt"><span class="var">B̂</span><span class="sym">=</span><span class="num">۹۰</span><sup><span class="sym mt-deg">°</span></sup></span> و <span class="mt"><span class="var">Ĉ</span><span class="sym">=</span><span class="num">۳۰</span><sup><span class="sym mt-deg">°</span></sup></span> است. اندازه‌ی زاویه‌ی <span class="mt"><span class="var">Â</span></span> را در مثلث <span class="mt"><span class="mt-tri"><span class="mt-tri-sym">Δ</span><span class="mt-tri-letters"><span class="var">ABC</span></span></span></span> به دست آورید. <span class="pts-note">(۳ نمره)</span></div>
+                <div class="subpart-work-space" data-lines="3"></div></div>
+                <div class="q-fig"><svg width="150" height="92" viewBox="0 0 150 92" preserveAspectRatio="xMidYMid meet">
+                <polygon points="30,14 30,72 130,72" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.65"/>
+                <polyline points="30,66 36,66 36,72" fill="none" stroke="#dc2626" stroke-width="1.35"/>
+                <path d="M 112,72 A 18,18 0 0,1 114.4,63" fill="none" stroke="#dc2626" stroke-width="1.35"/>
+                <circle cx="30" cy="14" r="2.2" fill="#1e3a8a"/><circle cx="30" cy="72" r="2.2" fill="#1e3a8a"/><circle cx="130" cy="72" r="2.2" fill="#1e3a8a"/>
+                <text x="19.56" y="16" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">A</text>
+                <text x="20.56" y="85" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">B</text>
+                <text x="134.56" y="80" font-size="11.5" font-family="Times New Roman" font-weight="bold" font-style="italic" fill="#0f172a">C</text>
+                <text x="92" y="67" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b91c1c">۳۰°</text>
+                </svg></div></div>
+                <div class="ans-src" hidden><strong>گام اول:</strong> مجموع زاویه‌های داخلی مثلث <span class="mt"><span class="mt-tri"><span class="mt-tri-sym">Δ</span><span class="mt-tri-letters"><span class="var">ABC</span></span></span></span> برابر <span class="mt"><span class="num">۱۸۰</span><sup><span class="sym mt-deg">°</span></sup></span> است. <span class="sub-pts">۱</span>
+                <div class="math-center"><span class="mt"><span class="var">Â</span><span class="sym">+</span><span class="var">B̂</span><span class="sym">+</span><span class="var">Ĉ</span><span class="sym">=</span><span class="num">۱۸۰</span><sup><span class="sym mt-deg">°</span></sup></span></div>
+                <strong>گام دوم:</strong> جایگذاری مقدارها: <span class="sub-pts">۱</span>
+                <div class="math-center"><span class="mt"><span class="var">Â</span><span class="sym">=</span><span class="num">۱۸۰</span><sup><span class="sym mt-deg">°</span></sup><span class="sym">−</span><span class="num">۹۰</span><sup><span class="sym mt-deg">°</span></sup><span class="sym">−</span><span class="num">۳۰</span><sup><span class="sym mt-deg">°</span></sup><span class="sym">=</span><span class="num">۶۰</span><sup><span class="sym mt-deg">°</span></sup></span></div>
+                <strong>نتیجه نهایی:</strong> <span class="mt"><span class="var">Â</span><span class="sym">=</span><span class="num">۶۰</span><sup><span class="sym mt-deg">°</span></sup></span> <span class="sub-pts">۱</span></div>
+              </td>
+              <td class="col-score"><span class="mt"><span class="num">۳</span></span></td>
+            </tr>
+            <tr data-q="۵">
+              <td class="col-row"><span class="mt"><span class="num">۵</span></span></td>
+              <td class="col-desc">
+                <div class="q-flex"><div class="q-text">
+                <div class="q-title-line">کدام‌یک از شکل‌های زیر با هم متشابه‌اند؟ دلیل خود را بنویسید. <span class="pts-note">(۳ نمره)</span></div>
+                <div class="subpart-work-space" data-lines="3"></div></div>
+                <div class="q-fig"><svg width="318.56" height="78" viewBox="0 0 318.56 78" preserveAspectRatio="xMidYMid meet">
+                <polygon points="34,16 12,56 56,56" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+                <line x1="20" y1="34" x2="26" y2="38" stroke="#1e3a8a" stroke-width="1.3"/>
+                <line x1="48" y1="34" x2="42" y2="38" stroke="#1e3a8a" stroke-width="1.3"/>
+                <text x="19.56" y="38" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#0f172a">۳</text>
+                <text x="57.56" y="38" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#0f172a">۳</text>
+                <text x="38.56" y="70" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#0f172a">۳</text>
+                <polygon points="88,26 72,56 104,56" fill="#fef3c7" fill-opacity="0.75" stroke="#d97706" stroke-width="1.6"/>
+                <line x1="77" y1="39" x2="83" y2="43" stroke="#d97706" stroke-width="1.3"/>
+                <line x1="99" y1="39" x2="93" y2="43" stroke="#d97706" stroke-width="1.3"/>
+                <text x="75.56" y="42" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b45309">۲</text>
+                <text x="109.56" y="42" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b45309">۲</text>
+                <text x="92.56" y="70" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b45309">۲</text>
+                <polygon points="148,26 176,26 190,56 134,56" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+                <polyline points="159,23 164,26 159,29" fill="none" stroke="#059669" stroke-width="1.3"/>
+                <polyline points="163,23 168,26 163,29" fill="none" stroke="#059669" stroke-width="1.3"/>
+                <polyline points="159,53 164,56 159,59" fill="none" stroke="#059669" stroke-width="1.3"/>
+                <polyline points="163,53 168,56 163,59" fill="none" stroke="#059669" stroke-width="1.3"/>
+                <text x="166.56" y="21" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#047857">۳</text>
+                <text x="138.56" y="43" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#047857">۲</text>
+                <text x="194.56" y="43" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#047857">۲</text>
+                <text x="166.56" y="70" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#047857">۴</text>
+                <polygon points="236,18 282,18 302,56 216,56" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+                <polyline points="256,15 261,18 256,21" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+                <polyline points="260,15 265,18 260,21" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+                <polyline points="256,53 261,56 256,59" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+                <polyline points="260,53 265,56 260,59" fill="none" stroke="#dc2626" stroke-width="1.3"/>
+                <text x="263.56" y="13" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b91c1c">۴</text>
+                <text x="222.56" y="39" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b91c1c">۳</text>
+                <text x="304.56" y="39" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b91c1c">۳</text>
+                <text x="263.56" y="70" font-size="11" font-family="B Nazanin" font-weight="bold" fill="#b91c1c">۵</text>
+                </svg></div></div>
+                <div class="ans-src" hidden><strong>گام اول:</strong> دو مثلث متساوی‌الاضلاع همواره هم‌شکل‌اند؛ اضلاع آن‌ها <span class="mt"><span class="num">۳</span></span> و <span class="mt"><span class="num">۲</span></span> و نسبت تشابه <span class="mt"><span class="mt-frac"><span><span class="num">۳</span></span><span><span class="num">۲</span></span></span></span> است. <span class="sub-pts">۱/۵</span><br>
+                <strong>گام دوم:</strong> دو ذوزنقه را مقایسه می‌کنیم: نسبت قاعده‌های کوچک <span class="mt"><span class="mt-frac"><span><span class="num">۴</span></span><span><span class="num">۳</span></span></span></span> و نسبت قاعده‌های بزرگ <span class="mt"><span class="mt-frac"><span><span class="num">۵</span></span><span><span class="num">۴</span></span></span></span> است که با هم برابر نیستند، پس متشابه نیستند. <span class="sub-pts">۱</span><br>
+                <strong>نتیجه نهایی:</strong> فقط دو مثلث متساوی‌الاضلاع متشابه‌اند. <span class="sub-pts">۰/۵</span></div>
+              </td>
+              <td class="col-score"><span class="mt"><span class="num">۳</span></span></td>
+            </tr>
+            <tr class="chapter-banner" data-vis="mottoRow"><td colspan="3" class="motto-banner"><span data-h="motto"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="page-footer">آزمون <span data-h="course"></span> (<span data-h="grade"></span> <span data-h="major"></span>) — <span data-h="school"></span> — صفحه <span class="pg-n"></span> از <span class="pg-t"></span></div>
+    </div>
+
+    <!-- صفحه پاسخ‌نامه تشریحی -->
+    <div class="pdf-page" data-sec="ans" id="ansPage"><div class="page-content">
+      <div class="header-box-wrap">
+        <table class="header-table" data-role="header">
+          <colgroup>
+            <col style="width:28%;"/>
+            <col style="width:44%;"/>
+            <col style="width:28%;"/>
+          </colgroup>
+          <tr>
+            <td style="width:28%;">
+              <div>نام درس : <span data-h="course"></span></div>
+              <div>پایه : <span data-h="grade"></span></div>
+              <div>رشته تحصیلی : <span data-h="major"></span></div>
+              <div>نوبت امتحانی : <span data-h="term"></span></div>
+            </td>
+            <td class="header-center" style="width:44%;">
+              <div style="font-size:13.2px;color:#000;" data-h="basmalah"></div>
+              <div style="font-size:13px;color:#000;" data-h="provinceOrg"></div>
+              <div style="font-size:12.8px;color:#000;" data-h="districtOrg"></div>
+              <div style="font-size:12.8px;color:#000;" data-h="school"></div>
+              <div style="font-size:13.2px;color:#1e3a8a;margin-top:2px;">پاسخ‌نامه تشریحی و راهنمای تصحیح</div>
+            </td>
+            <td style="width:28%;">
+              <div>سال تحصیلی : <span data-h="academicYear"></span></div>
+              <div>تاریخ امتحان : <span data-h="date"></span></div>
+              <div>نام طراح : <span data-h="teacherName"></span></div>
+              <div>بارم کل : <span data-h="total"></span> &nbsp;|&nbsp; صفحه پاسخ <span class="pg-n"></span> از <span class="pg-t"></span></div>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="questions-box-wrap">
+        <table class="questions-table" data-role="questions">
+          <colgroup><col style="width:7%;"/><col style="width:84%;"/><col style="width:9%;"/></colgroup>
+          <thead>
+            <tr>
+              <th class="col-row">ردیف</th>
+              <th class="col-desc" style="text-align:center !important;color:#000;">پاسخ تشریحی و بارم‌بندی تفصیلی درس <span data-h="course"></span></th>
+              <th class="col-score">بارم</th>
+            </tr>
+          </thead>
+          <tbody id="ansBody"><tr class="chapter-banner"><td colspan="3">پاسخ‌نامه تشریحی</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="page-footer">پاسخ‌نامه تشریحی <span data-h="course"></span> (<span data-h="grade"></span> <span data-h="major"></span>) — صفحه <span class="pg-n"></span> از <span class="pg-t"></span></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ۱. تبدیل فرمول‌ها و خروجی Word (حفظ کامل ۱۰۰٪ قابلیت‌های قالب مادر)
+    // =========================================================================
+    let WORD = {
+      pageW: 11906,
+      pageH: 16838,
+      marginTop: 567,
+      marginBottom: 567,
+      marginSide: 567,
+      textSz: "26",
+      noteSz: "22",
+      blue: "1E3A8A",
+      fileName: "آزمون_و_پاسخنامه_تشریحی.docx",
+      font: "B Zar", frameColor: "000000", frameSz: 9, pageFrame: false, lines: true,
+      shapeScale: 6
+    };
+    WORD.tableW = WORD.pageW - 2 * WORD.marginSide;
+
+    function hasCls(el, name) {
+      return !!(el && el.classList && el.classList.contains(name));
+    }
+    function escXmlText(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function convertMtToOmmlXml(mtEl) {
+      function runXml(text, opts) {
+        opts = opts || {};
+        const isVar = !!opts.isVar;
+        const sty = isVar ? "i" : "p";
+        const fontAscii = isVar ? "Cambria Math" : (opts.isNum || opts.isSym ? "Cambria Math" : WORD.font);
+        const fontCs = (opts.isNum || opts.isSym) ? "B Nazanin" : WORD.font;
+        return `<m:r><m:rPr><m:sty m:val="${sty}"/></m:rPr><w:rPr><w:rFonts w:ascii="${fontAscii}" w:hAnsi="${fontAscii}" w:cs="${fontCs}"/><w:b/><w:bCs/></w:rPr><m:t xml:space="preserve">${escXmlText(text)}</m:t></m:r>`;
+      }
+      const fracXml = (n, d) => `<m:f><m:fPr/><m:num>${n}</m:num><m:den>${d}</m:den></m:f>`;
+      const radXml = inner => `<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${inner}</m:e></m:rad>`;
+      const supXml = (b, s) => `<m:sSup><m:sSupPr/><m:e>${b}</m:e><m:sup>${s}</m:sup></m:sSup>`;
+      const subXml = (b, s) => `<m:sSub><m:sSubPr/><m:e>${b}</m:e><m:sub>${s}</m:sub></m:sSub>`;
+      const accXml = (inner, chr) => `<m:acc><m:accPr><m:chr m:val="${chr}"/></m:accPr><m:e>${inner}</m:e></m:acc>`;
+      const barXml = inner => `<m:bar><m:barPr><m:pos m:val="top"/></m:barPr><m:e>${inner}</m:e></m:bar>`;
+
+      function walk(node) {
+        let out = "";
+        let last = "";
+        const push = seg => { out += seg; last = seg; };
+        const attachTo = (builder, arg) => {
+          if (last && out.endsWith(last)) {
+            out = out.slice(0, out.length - last.length) + builder(last, arg);
+            last = "";
+          } else {
+            out += arg;
+          }
+        };
+
+        node.childNodes.forEach(child => {
+          if (child.nodeType === Node.TEXT_NODE) {
+            const txt = child.textContent.trim();
+            if (txt) push(runXml(txt, { isNum: /^[۰-۹0-9]+$/.test(txt) }));
+            return;
+          }
+          if (child.nodeType !== Node.ELEMENT_NODE) return;
+          const tag = child.tagName.toLowerCase();
+          const text = () => child.textContent.trim();
+
+          if (tag === "sup") {
+            attachTo(supXml, walk(child));
+          } else if (tag === "sub") {
+            attachTo(subXml, walk(child));
+          } else if (hasCls(child, "mt-tri-top")) {
+            push(accXml(walk(child), "\u25B3"));
+          } else if (hasCls(child, "mt-tri")) {
+            const letters = child.querySelector(".mt-tri-letters");
+            push(accXml(letters ? walk(letters) : "", "\u0394"));
+          } else if (hasCls(child, "mt-frac")) {
+            const parts = Array.from(child.children);
+            push(fracXml(parts[0] ? walk(parts[0]) : "", parts[1] ? walk(parts[1]) : ""));
+          } else if (hasCls(child, "mt-sqrt")) {
+            const body = child.querySelector(".mt-sqrt-body");
+            push(radXml(body ? walk(body) : ""));
+          } else if (hasCls(child, "mt-over")) {
+            push(barXml(walk(child)));
+          } else if (hasCls(child, "mt-arc-curve")) {
+            push(accXml(walk(child), "\u23DC"));
+          } else if (hasCls(child, "mt-hat")) {
+            push(accXml(walk(child), "\u0302"));
+          } else if (hasCls(child, "mt-lim")) {
+            const parts = Array.from(child.children);
+            const limTop = parts[0] ? walk(parts[0]) : runXml("lim", { isVar: false });
+            let limSub = "";
+            if (parts[1]) {
+              const vEl = parts[1].querySelector(".lim-var");
+              const infEl = parts[1].querySelector(".lim-inf");
+              const vTxt = (vEl && vEl.textContent.trim()) || "x";
+              const infTxt = (infEl && infEl.textContent.trim()) || "∞";
+              limSub = runXml(vTxt, { isVar: true }) + runXml("→", { isSym: true }) + runXml(infTxt, { isSym: true });
+            }
+            push(`<m:limLow><m:limLowPr/><m:e>${limTop}</m:e><m:lim>${limSub}</m:lim></m:limLow>`);
+          } else if (hasCls(child, "mt-deriv")) {
+            const baseEl = child.querySelector(".mt-deriv-base");
+            const baseTxt = (baseEl && baseEl.textContent.trim()) || "f";
+            push(supXml(runXml(baseTxt, { isVar: true }), runXml("\u2032", { isSym: true })));
+          } else if (hasCls(child, "mt-deriv-base")) {
+            if (text()) push(runXml(text(), { isVar: true }));
+          } else if (hasCls(child, "mt-deriv-prime") || hasCls(child, "prime")) {
+            const primeRun = runXml(hasCls(child, "prime") ? (text() || "\u2032") : "\u2032", { isSym: true });
+            attachTo(supXml, primeRun);
+          } else if (hasCls(child, "mt-paren")) {
+            if (text()) push(runXml(text(), { isSym: true }));
+          } else if (hasCls(child, "num") || hasCls(child, "txt") || hasCls(child, "vec")) {
+            if (text()) push(runXml(text(), { isNum: true }));
+          } else if (hasCls(child, "func")) {
+            if (text()) push(runXml(text(), { isVar: false }));
+          } else if (hasCls(child, "greek-lc") || hasCls(child, "comp")) {
+            if (text()) push(runXml(text(), { isVar: true }));
+          } else if (hasCls(child, "greek-uc") || hasCls(child, "sym")) {
+            if (text()) push(runXml(text(), { isSym: true }));
+          } else if (hasCls(child, "var")) {
+            if (text()) {
+              const nfd = text().normalize("NFD");
+              let seg = "";
+              for (let k = 0; k < nfd.length; k++) {
+                const ch = nfd[k];
+                if (nfd[k + 1] === "\u0302") {
+                  seg += accXml(runXml(ch, { isVar: true }), "\u0302");
+                  k++;
+                } else {
+                  seg += runXml(ch, { isVar: true });
+                }
+              }
+              push(seg);
+            }
+          } else {
+            out += walk(child);
+          }
+        });
+        return out;
+      }
+
+      return `<m:oMath>${walk(mtEl)}</m:oMath>`;
+    }
+
+    function svgToXmlString(el) {
+      const NS = 'xmlns="http://www.w3.org/2000/svg"';
+      let s = new XMLSerializer().serializeToString(el);
+      const dup = new RegExp("^(<svg\\b[^>]*?)\\s" + NS.replace(/[.\/]/g, "\\$&") + "([^>]*?)\\s" + NS.replace(/[.\/]/g, "\\$&"));
+      s = s.replace(dup, "$1 " + NS + "$2");
+      if (!s.slice(0, s.indexOf(">")).includes(NS)) {
+        s = s.replace(/^<svg\b/, "<svg " + NS);
+      }
+      return s;
+    }
+
+    function serializeSvgForWord(svgEl) {
+      const clone = svgEl.cloneNode(true);
+      const w = parseFloat(svgEl.getAttribute("width")) || 176;
+      const h = parseFloat(svgEl.getAttribute("height")) || 98;
+      if (!clone.getAttribute("viewBox")) clone.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      return svgToXmlString(clone);
+    }
+
+    function renderShapeHighRes(svgEl, qIndex) {
+      const baseW = parseFloat(svgEl.getAttribute("width")) || 176;
+      const baseH = parseFloat(svgEl.getAttribute("height")) || 98;
+      const wordWpt = Math.min(138, Math.max(112, Math.round(baseW * 0.74)));
+      const wordHpt = Math.round(wordWpt * (baseH / baseW));
+      const scale = WORD.shapeScale;
+      const pxW = Math.max(1, Math.round(baseW * scale));
+      const pxH = Math.max(1, Math.round(baseH * scale));
+
+      const clonedSvg = svgEl.cloneNode(true);
+      clonedSvg.setAttribute("width", String(pxW));
+      clonedSvg.setAttribute("height", String(pxH));
+      if (!clonedSvg.getAttribute("viewBox")) {
+        clonedSvg.setAttribute("viewBox", `0 0 ${baseW} ${baseH}`);
+      }
+      clonedSvg.querySelectorAll("*").forEach(el => {
+        const sw = el.getAttribute("stroke-width");
+        if (sw && Number.isFinite(parseFloat(sw))) {
+          el.setAttribute("stroke-width", String(parseFloat(sw) * 1.15));
+        }
+      });
+
+      const svgStr = svgToXmlString(clonedSvg);
+      const svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+      const svgObjectUrl = URL.createObjectURL(svgBlob);
+
+      return new Promise((resolve, reject) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = pxW;
+        canvas.height = pxH;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          URL.revokeObjectURL(svgObjectUrl);
+          reject(new Error(`امکان ساخت تصویر شکل ${qIndex + 1} وجود ندارد.`));
+          return;
+        }
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, pxW, pxH);
+
+        const finishWithPng = () => {
+          try {
+            const pngDataUrl = canvas.toDataURL("image/png");
+            const base64Only = pngDataUrl.split(",")[1] || "";
+            if (!base64Only) throw new Error("خروجی PNG خالی است.");
+            URL.revokeObjectURL(svgObjectUrl);
+            resolve({ pngDataUrl, base64Only, pxW, pxH, wordWpt, wordHpt });
+          } catch (err) {
+            URL.revokeObjectURL(svgObjectUrl);
+            reject(err);
+          }
+        };
+
+        const img = new Image();
+        img.onload = function () {
+          try {
+            ctx.drawImage(img, 0, 0, pxW, pxH);
+            finishWithPng();
+          } catch (err) {
+            URL.revokeObjectURL(svgObjectUrl);
+            reject(err);
+          }
+        };
+        img.onerror = function () {
+          URL.revokeObjectURL(svgObjectUrl);
+          reject(new Error(`شکل ${qIndex + 1} به تصویر تبدیل نشد.`));
+        };
+        img.src = svgObjectUrl;
+      });
+    }
+
+    const crcTable = (() => {
+      const table = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        table[n] = c >>> 0;
+      }
+      return table;
+    })();
+
+    function crc32Bytes(u8) {
+      let c = 0xffffffff;
+      for (let i = 0; i < u8.length; i++) {
+        c = crcTable[(c ^ u8[i]) & 0xff] ^ (c >>> 8);
+      }
+      return (c ^ 0xffffffff) >>> 0;
+    }
+
+    function base64ToUint8(b64) {
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+
+    function buildZipBytes(entries) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const entry of entries) {
+        const nameBytes = encoder.encode(entry.name);
+        const dataBytes = (entry.data instanceof Uint8Array) ? entry.data : encoder.encode(entry.data);
+        const crc = crc32Bytes(dataBytes);
+        const size = dataBytes.length;
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x21, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        localHeader.set(nameBytes, 30);
+        localParts.push(localHeader, dataBytes);
+
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x21, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+        centralParts.push(centralHeader);
+        offset += localHeader.length + dataBytes.length;
+      }
+
+      const centralSize = centralParts.reduce((acc, p) => acc + p.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      const all = [...localParts, ...centralParts, eocd];
+      const total = all.reduce((acc, p) => acc + p.length, 0);
+      const bytes = new Uint8Array(total);
+      let pos = 0;
+      all.forEach(p => { bytes.set(p, pos); pos += p.length; });
+      return bytes;
+    }
+
+    function colorFromStyle(el) {
+      const c = el && el.style && el.style.color;
+      if (!c) return null;
+      let m = c.match(/^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/i);
+      if (m) return [m[1], m[2], m[3]].map(v => Number(v).toString(16).padStart(2, "0")).join("").toUpperCase();
+      m = c.match(/^#([0-9a-f]{6})$/i);
+      if (m) return m[1].toUpperCase();
+      m = c.match(/^#([0-9a-f]{3})$/i);
+      if (m) return m[1].split("").map(v => v + v).join("").toUpperCase();
+      return null;
+    }
+
+    function textRun(txt, o) {
+      const color = o.colorHex ? `<w:color w:val="${o.colorHex}"/>` : "";
+      const font = o.ltr ? "Times New Roman" : WORD.font;
+      const rtl = o.ltr ? "" : "<w:rtl/>";
+      return `<w:r><w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/><w:b/><w:bCs/>${color}<w:sz w:val="${o.szHalfPt}"/><w:szCs w:val="${o.szHalfPt}"/>${rtl}</w:rPr><w:t xml:space="preserve">${escXmlText(txt)}</w:t></w:r>`;
+    }
+
+    function shapeRun(sh) {
+      const cx = Math.round(sh.wordWpt * 12700);
+      const cy = Math.round(sh.wordHpt * 12700);
+      const svgExt = sh.svgRId
+        ? `<a:extLst><a:ext uri="{96DAC541-7B7A-43D3-8B79-37D633B846F1}"><asvg:svgBlip xmlns:asvg="http://schemas.microsoft.com/office/drawing/2016/SVG/main" r:embed="${sh.svgRId}"/></a:ext></a:extLst>`
+        : "";
+      return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${sh.docPrId}" name="Shape_${sh.index + 1}"/><wp:cNvGraphicFramePr/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${sh.docPrId}" name="Fig_${sh.index + 1}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${sh.rId}">${svgExt}</a:blip><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+    }
+
+    function runsOfNodes(nodes, shapes, opts, st) {
+      st = st || { lineStart: true };
+      let xml = "";
+      nodes.forEach(child => {
+        if (child.nodeType === Node.TEXT_NODE) {
+          let txt = child.textContent.replace(/[ \t\r\n]+/g, " ");
+          if (st.lineStart) txt = txt.replace(/^ /, "");
+          if (txt === "") return;
+          xml += textRun(txt, opts);
+          st.lineStart = false;
+          return;
+        }
+        if (child.nodeType !== Node.ELEMENT_NODE) return;
+        if (child.hidden) return;
+        const tag = child.tagName.toLowerCase();
+        if (tag === "br") {
+          xml += `<w:r><w:br/></w:r>`;
+          st.lineStart = true;
+        } else if (hasCls(child, "mt")) {
+          xml += convertMtToOmmlXml(child);
+          st.lineStart = false;
+        } else if (child.dataset && child.dataset.shapeId && shapes[child.dataset.shapeId]) {
+          xml += shapeRun(shapes[child.dataset.shapeId]);
+          st.lineStart = false;
+        } else {
+          const next = Object.assign({}, opts);
+          if (hasCls(child, "pts-note") || hasCls(child, "sub-pts")) {
+            next.colorHex = WORD.blue;
+            next.szHalfPt = WORD.noteSz;
+          } else if (hasCls(child, "subpart-title-badge")) {
+            next.colorHex = WORD.blue;
+          } else if (hasCls(child, "header-link")) {
+            next.colorHex = "047857";
+            next.ltr = true;
+          } else {
+            const c = colorFromStyle(child);
+            if (c) next.colorHex = c;
+          }
+          xml += runsOfNodes(Array.from(child.childNodes), shapes, next, st);
+        }
+      });
+      return xml;
+    }
+
+    function baseRunOpts(ctx) {
+      return { colorHex: ctx.colorHex || null, szHalfPt: ctx.szHalfPt || WORD.textSz };
+    }
+
+    function paraXml(runs, o) {
+      o = o || {};
+      const keep = o.keepNext ? "<w:keepNext/>" : "";
+      const bdr = o.box
+        ? `<w:pBdr><w:top w:val="single" w:sz="4" w:space="2" w:color="CBD5E1"/><w:left w:val="single" w:sz="4" w:space="4" w:color="CBD5E1"/><w:bottom w:val="single" w:sz="4" w:space="2" w:color="CBD5E1"/><w:right w:val="single" w:sz="4" w:space="4" w:color="CBD5E1"/></w:pBdr>`
+        : (o.bottomDots ? `<w:pBdr><w:bottom w:val="dotted" w:sz="6" w:space="4" w:color="94A3B8"/></w:pBdr>` : "");
+      const sp = o.spacing || "";
+      const jc = o.center ? `<w:jc w:val="center"/>` : "";
+      const bi = o.ltr ? "" : "<w:bidi/>";
+      const jcx = o.ltr ? `<w:jc w:val="left"/>` : jc;
+      return `<w:p><w:pPr>${keep}${bdr}${bi}${sp}${jcx}</w:pPr>${runs || ""}</w:p>`;
+    }
+    const SP = (before, after, line) =>
+      `<w:spacing w:before="${before}" w:after="${after}"${line ? ` w:line="${line}" w:lineRule="auto"` : ""}/>`;
+
+    const BLOCK_TAGS = new Set(["div", "table", "p", "ul", "ol", "h1", "h2", "h3"]);
+    function isBlockNode(n) {
+      return n.nodeType === Node.ELEMENT_NODE && BLOCK_TAGS.has(n.tagName.toLowerCase());
+    }
+
+    function isCenterEl(el) {
+      if (!el) return false;
+      const ta = ((el.style && el.style.textAlign) || "").toLowerCase();
+      return ta.includes("center") || ["header-center", "header-stamp", "col-row", "col-score", "chapter-banner", "motto-banner", "page-footer", "math-center", "q-fig"].some(c => hasCls(el, c));
+    }
+
+    function answerLinesXml(n) {
+      const lineCount = Math.max(2, Math.min(8, isNaN(n) ? 3 : n));
+      let xml = "";
+      for (let ln = 0; ln < lineCount; ln++) {
+        const last = ln === lineCount - 1;
+        xml += paraXml("", { bottomDots: last, spacing: SP(40, 100, 320) });
+      }
+      return xml;
+    }
+
+    function nestedTableXml(widths, rows, borderedCols) {
+      const total = widths.reduce((a, b) => a + b, 0);
+      const none = n => `<w:${n} w:val="nil"/>`;
+      let x = `<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="${total}" w:type="dxa"/><w:tblBorders>${none("top")}${none("left")}${none("bottom")}${none("right")}${none("insideH")}${none("insideV")}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="20" w:type="dxa"/><w:left w:w="60" w:type="dxa"/><w:bottom w:w="20" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${widths.map(w => `<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>`;
+      rows.forEach(cells => {
+        x += `<w:tr><w:trPr><w:cantSplit/></w:trPr>`;
+        widths.forEach((w, i) => {
+          const content = cells[i] != null ? cells[i] : "";
+          const bd = (borderedCols && borderedCols.includes(i))
+            ? `<w:tcBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:left w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:right w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/></w:tcBorders>`
+            : "";
+          x += `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${bd}<w:vAlign w:val="center"/></w:tcPr>${ensureEndsWithPara(content)}</w:tc>`;
+        });
+        x += `</w:tr>`;
+      });
+      x += `</w:tbl>`;
+      return x;
+    }
+
+    function ensureEndsWithPara(xml) {
+      if (!xml || !xml.endsWith("</w:p>")) {
+        return xml + paraXml("", { spacing: SP(0, 0, 120) });
+      }
+      return xml;
+    }
+
+    function optionsXml(el, cols, shapes, ctx) {
+      const items = Array.from(el.children);
+      if (!items.length) return "";
+      const inner = Math.max(2000, ctx.w - 120);
+      const base = Math.floor(inner / cols);
+      const widths = Array.from({ length: cols }, (_, i) => i === cols - 1 ? inner - base * (cols - 1) : base);
+      const rows = [];
+      for (let i = 0; i < items.length; i += cols) {
+        const row = [];
+        for (let j = 0; j < cols; j++) {
+          const it = items[i + j];
+          const runs = it ? runsOfNodes(Array.from(it.childNodes), shapes, baseRunOpts(ctx)) : "";
+          row.push(paraXml(runs, { spacing: SP(20, 20) }));
+        }
+        rows.push(row);
+      }
+      return nestedTableXml(widths, rows) + paraXml("", { spacing: SP(0, 0, 60) });
+    }
+
+    function flexXml(el, shapes, ctx) {
+      const kids = Array.from(el.children);
+      const textEl = kids.find(k => hasCls(k, "q-text"));
+      const figEl = kids.find(k => hasCls(k, "q-fig"));
+      const shapeSpan = figEl && figEl.querySelector("[data-shape-id]");
+      const sh = shapeSpan && shapes[shapeSpan.dataset.shapeId];
+      const inner = Math.max(3000, ctx.w - 120);
+      if (!textEl || !sh) {
+        return containerXml(el, shapes, ctx);
+      }
+      const figW = Math.min(Math.round(inner * 0.45), Math.round(sh.wordWpt * 20) + 260);
+      const textW = inner - figW;
+      const textXml = containerXml(textEl, shapes, Object.assign({}, ctx, { w: textW - 140 }));
+      const figXml = paraXml(runsOfNodes(Array.from(figEl.childNodes), shapes, baseRunOpts(ctx)), { center: true, spacing: SP(20, 20) });
+      return nestedTableXml([textW, figW], [[textXml, figXml]], [1]) + paraXml("", { spacing: SP(0, 0, 60) });
+    }
+
+    function mathLineXml(el, shapes, ctx) {
+      const exprEl = Array.from(el.children).find(k => hasCls(k, "ml-expr"));
+      const inner = Math.max(3000, ctx.w - 120);
+      const exprW = Math.round(inner * 0.62);
+      const ansW = inner - exprW;
+      const runs = exprEl ? runsOfNodes(Array.from(exprEl.childNodes), shapes, baseRunOpts(ctx)) : "";
+      const exprXml = paraXml(runs, { ltr: true, spacing: SP(60, 60) });
+      const ansXml = paraXml("", { bottomDots: WORD.lines, spacing: SP(60, 60, 360) });
+      return nestedTableXml([ansW, exprW], [[ansXml, exprXml]]) + paraXml("", { spacing: SP(0, 0, 40) });
+    }
+
+    function subpartItemXml(el, shapes, ctx) {
+      let xml = "";
+      let linesDone = false;
+      const nLines = () => {
+        const ws = el.querySelector(".subpart-work-space, .subpart-work-space-lg");
+        const raw = (ws && ws.dataset && ws.dataset.lines) || el.dataset.answerLines || (ws && hasCls(ws, "subpart-work-space-lg") ? "4" : "3");
+        return parseInt(raw, 10);
+      };
+      Array.from(el.childNodes).forEach(n => {
+        if (n.nodeType === Node.ELEMENT_NODE) {
+          if (n.hidden) return;
+          if (hasCls(n, "subpart-work-space") || hasCls(n, "subpart-work-space-lg")) {
+            xml += answerLinesXml(nLines());
+            linesDone = true;
+          } else {
+            xml += blockXml(n, shapes, ctx);
+          }
+        } else if (n.nodeType === Node.TEXT_NODE && n.textContent.trim()) {
+          xml += paraXml(runsOfNodes([n], shapes, baseRunOpts(ctx)), { spacing: SP(40, 40) });
+        }
+      });
+      if (!linesDone && el.dataset.answerLines) {
+        xml += answerLinesXml(parseInt(el.dataset.answerLines, 10));
+      }
+      return xml;
+    }
+
+    function blockXml(el, shapes, ctx) {
+      if (el.hidden) return "";
+      if (hasCls(el, "subparts-wrap")) {
+        return Array.from(el.children).map(c => blockXml(c, shapes, ctx)).join("");
+      }
+      if (hasCls(el, "subpart-item")) return subpartItemXml(el, shapes, ctx);
+      if (hasCls(el, "q-flex")) return flexXml(el, shapes, ctx);
+      if (hasCls(el, "math-line")) return mathLineXml(el, shapes, ctx);
+      if (hasCls(el, "options-grid")) return optionsXml(el, 2, shapes, ctx);
+      if (hasCls(el, "options-row-4") || hasCls(el, "options-row")) return optionsXml(el, 4, shapes, ctx);
+      if (hasCls(el, "subpart-work-space") || hasCls(el, "subpart-work-space-lg")) {
+        const raw = (el.dataset && el.dataset.lines) || (hasCls(el, "subpart-work-space-lg") ? "4" : "3");
+        return answerLinesXml(parseInt(raw, 10));
+      }
+      if (hasCls(el, "subpart-head")) {
+        return paraXml(runsOfNodes(Array.from(el.childNodes), shapes, baseRunOpts(ctx)), { keepNext: true, spacing: SP(80, 40) });
+      }
+      if (hasCls(el, "answer-box-ans") || hasCls(el, "fg-exam-box")) {
+        return containerXml(el, shapes, Object.assign({}, ctx, { box: true }));
+      }
+      return containerXml(el, shapes, ctx);
+    }
+
+    function containerXml(el, shapes, ctx) {
+      let xml = "";
+      let buf = [];
+      const centered = !!ctx.centered || isCenterEl(el);
+      const flush = () => {
+        if (!buf.length) return;
+        const meaningful = buf.some(n => (n.nodeType === Node.ELEMENT_NODE && !n.hidden) || (n.nodeType === Node.TEXT_NODE && n.textContent.trim() !== ""));
+        if (meaningful) {
+          const runs = runsOfNodes(buf, shapes, baseRunOpts(ctx));
+          if (runs) {
+            xml += paraXml(runs, { center: centered, box: ctx.box, spacing: ctx.box ? SP(40, 40) : "" });
+          }
+        }
+        buf = [];
+      };
+      Array.from(el.childNodes).forEach(n => {
+        if (n.nodeType === Node.ELEMENT_NODE && n.hidden) return;
+        if (isBlockNode(n)) {
+          flush();
+          const childCtx = Object.assign({}, ctx);
+          if (hasCls(n, "math-center") || hasCls(n, "q-fig") || isCenterEl(n)) {
+            childCtx.centered = true;
+          }
+          const c = colorFromStyle(n);
+          if (c) childCtx.colorHex = c;
+          xml += blockXml(n, shapes, childCtx);
+        } else {
+          buf.push(n);
+        }
+      });
+      flush();
+      return xml;
+    }
+
+    function convertTableToDocxXml(tableEl, shapes, role) {
+      const total = WORD.tableW;
+      const pct = role === "header" ? [0.28, 0.44] : [0.07, 0.84];
+      const w1 = Math.round(total * pct[0]);
+      const w2 = Math.round(total * pct[1]);
+      const colWidths = [w1, w2, total - w1 - w2];
+
+      let tbl = `<w:tbl><w:tblPr><w:bidiVisual/><w:tblW w:w="${total}" w:type="dxa"/><w:tblBorders><w:top w:val="single" w:sz="${WORD.frameSz}" w:space="0" w:color="${WORD.frameColor}"/><w:left w:val="single" w:sz="${WORD.frameSz}" w:space="0" w:color="${WORD.frameColor}"/><w:bottom w:val="single" w:sz="${WORD.frameSz}" w:space="0" w:color="${WORD.frameColor}"/><w:right w:val="single" w:sz="${WORD.frameSz}" w:space="0" w:color="${WORD.frameColor}"/><w:insideH w:val="single" w:sz="${Math.max(4, Math.round(WORD.frameSz * 0.7))}" w:space="0" w:color="${WORD.frameColor}"/><w:insideV w:val="single" w:sz="${Math.max(4, Math.round(WORD.frameSz * 0.7))}" w:space="0" w:color="${WORD.frameColor}"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${colWidths.map(w => `<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>`;
+
+      Array.from(tableEl.querySelectorAll("tr")).forEach(tr => {
+        if (tr.hidden) return;
+        const isHeaderRow = !!tr.parentElement && tr.parentElement.tagName.toLowerCase() === "thead";
+        const isBanner = hasCls(tr, "chapter-banner");
+        tbl += `<w:tr><w:trPr><w:cantSplit/>${isHeaderRow ? "<w:tblHeader/>" : ""}</w:trPr>`;
+
+        const cells = Array.from(tr.children).filter(c => /^(td|th)$/i.test(c.tagName));
+        let cursor = 0;
+        cells.forEach(cell => {
+          const colspan = parseInt(cell.getAttribute("colspan") || "1", 10);
+          let spanW = 0;
+          for (let k = 0; k < colspan; k++) spanW += (colWidths[cursor + k] || Math.round(total / cells.length));
+          const centered = isCenterEl(cell) || isBanner || isHeaderRow;
+          const ctx = { w: spanW - 200, centered };
+          const cellColor = colorFromStyle(cell);
+          if (cellColor) ctx.colorHex = cellColor;
+
+          tbl += `<w:tc><w:tcPr><w:tcW w:w="${spanW}" w:type="dxa"/>${colspan > 1 ? `<w:gridSpan w:val="${colspan}"/>` : ""}<w:vAlign w:val="center"/></w:tcPr>`;
+          tbl += ensureEndsWithPara(containerXml(cell, shapes, ctx));
+          tbl += `</w:tc>`;
+          cursor += colspan;
+        });
+        tbl += `</w:tr>`;
+      });
+      tbl += `</w:tbl>`;
+      return tbl;
+    }
+
+    async function buildDocxBytes(opts) {
+      opts = opts || {};
+      const embedSvg = opts.embedSvg !== false;
+      const wrapperClone = document.getElementById("pdf-wrapper").cloneNode(true);
+      wrapperClone.querySelectorAll("[hidden], .no-print").forEach(x => x.remove());
+      if (!WORD.lines) wrapperClone.querySelectorAll(".subpart-work-space, .subpart-work-space-lg").forEach(x => x.remove());
+      if (!WORD.lines) wrapperClone.querySelectorAll("[data-answer-lines]").forEach(x => x.removeAttribute("data-answer-lines"));
+      const figSvgs = Array.from(wrapperClone.querySelectorAll(".q-fig svg"));
+      const shapes = {};
+      const mediaEntries = [];
+      const relEntries = [
+        `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`
+      ];
+
+      for (let i = 0; i < figSvgs.length; i++) {
+        const svgEl = figSvgs[i];
+        const res = await renderShapeHighRes(svgEl, i);
+        if (!res.base64Only) {
+          throw new Error(`شکل ${i + 1} به PNG معتبر تبدیل نشد؛ فایل Word ساخته نشد تا خروجی خراب دانلود نشود.`);
+        }
+        const shapeId = `shape_${i + 1}`;
+        const rId = `rIdImg${i + 1}`;
+        const sh = { index: i, docPrId: 10 + i, rId, wordWpt: res.wordWpt, wordHpt: res.wordHpt, svgRId: null };
+
+        mediaEntries.push({ name: `word/media/figure_${i + 1}.png`, data: base64ToUint8(res.base64Only) });
+        relEntries.push(`<Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/figure_${i + 1}.png"/>`);
+
+        if (embedSvg) {
+          sh.svgRId = `rIdSvg${i + 1}`;
+          const svgText = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n` + serializeSvgForWord(svgEl);
+          mediaEntries.push({ name: `word/media/figure_${i + 1}.svg`, data: svgText });
+          relEntries.push(`<Relationship Id="${sh.svgRId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/figure_${i + 1}.svg"/>`);
+        }
+
+        shapes[shapeId] = sh;
+        const placeholder = document.createElement("span");
+        placeholder.dataset.shapeId = shapeId;
+        svgEl.replaceWith(placeholder);
+      }
+
+      let bodyXml = "";
+      const pages = Array.from(wrapperClone.querySelectorAll(".pdf-page"));
+      pages.forEach((pg, pIdx) => {
+        if (pIdx > 0) {
+          bodyXml += `<w:p><w:pPr><w:pageBreakBefore/><w:bidi/><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>`;
+        }
+        const headerTable = pg.querySelector("table.header-table");
+        const questionsTable = pg.querySelector("table.questions-table");
+
+        if (headerTable) {
+          bodyXml += convertTableToDocxXml(headerTable, shapes, "header");
+          bodyXml += paraXml("", { spacing: SP(60, 60, 120) });
+        }
+        if (questionsTable) {
+          bodyXml += convertTableToDocxXml(questionsTable, shapes, "questions");
+        }
+        const footer = pg.querySelector(".page-footer");
+        if (footer) {
+          const runs = runsOfNodes(Array.from(footer.childNodes), shapes, { colorHex: null, szHalfPt: WORD.noteSz });
+          bodyXml += paraXml(runs, { center: true, spacing: SP(80, 0) });
+        }
+      });
+
+      const fc = WORD.frameColor, fz = Math.max(8, WORD.frameSz + 3);
+      const pgBdr = WORD.pageFrame ? `<w:pgBorders w:offsetFrom="page"><w:top w:val="single" w:sz="${fz}" w:space="20" w:color="${fc}"/><w:left w:val="single" w:sz="${fz}" w:space="20" w:color="${fc}"/><w:bottom w:val="single" w:sz="${fz}" w:space="20" w:color="${fc}"/><w:right w:val="single" w:sz="${fz}" w:space="20" w:color="${fc}"/></w:pgBorders>` : "";
+      bodyXml += `<w:sectPr><w:pgSz w:w="${WORD.pageW}" w:h="${WORD.pageH}"/><w:pgMar w:top="${WORD.marginTop}" w:right="${WORD.marginSide}" w:bottom="${WORD.marginBottom}" w:left="${WORD.marginSide}" w:header="284" w:footer="284" w:gutter="0"/>${pgBdr}<w:bidi/></w:sectPr>`;
+
+      const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+            xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"
+            xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+            xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+            xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
+            xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+  <w:body>${bodyXml}</w:body>
+</w:document>`;
+
+      const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${relEntries.join("\n  ")}
+</Relationships>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${WORD.font}" w:hAnsi="${WORD.font}" w:cs="${WORD.font}"/><w:sz w:val="${WORD.textSz}"/><w:szCs w:val="${WORD.textSz}"/></w:rPr></w:rPrDefault></w:docDefaults>
+</w:styles>`;
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Default Extension="png" ContentType="image/png"/>
+  <Default Extension="svg" ContentType="image/svg+xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
+</Types>`;
+
+      return buildZipBytes([
+        { name: "[Content_Types].xml", data: contentTypesXml },
+        { name: "_rels/.rels", data: rootRelsXml },
+        { name: "word/document.xml", data: documentXml },
+        { name: "word/_rels/document.xml.rels", data: relsXml },
+        { name: "word/styles.xml", data: stylesXml },
+        ...mediaEntries
+      ]);
+    }
+
+    async function downloadWord() {
+      try {
+        const optSvg = document.getElementById("optSvg");
+        syncWordFromSettings();
+        const bytes = await buildDocxBytes({ embedSvg: !optSvg || optSvg.checked });
+        const blob = new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        const baseTitle = `آزمون_${APP.exam.course || "ریاضی"}_${APP.exam.grade || ""}`.trim().replace(/[\\/:*?"<>|]/g, "-");
+        a.download = baseTitle + (APP.look.answerMode === "beside" ? "_با_پاسخ" : APP.look.answerMode === "end" ? "_و_پاسخنامه" : "") + ".docx";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      } catch (err) {
+        console.error("Word export failed:", err);
+        alert("ساخت فایل Word با خطا مواجه شد. جزئیات خطا: " + (err && err.message ? err.message : err));
+      }
+    }
+
+    // =========================================================================
+    // ۲. معماری هوشمند داده‌ها: اطلاعات دبیر، ۱۳ پروفایل اصلی، پروفایل‌های سفارشی و آزمون جاری
+    // =========================================================================
+    const STORAGE_KEY = "mathExamSystem_NoraHabibi_v1";
+    const FA = "۰۱۲۳۴۵۶۷۸۹";
+    const toFa = s => String(s).replace(/[0-9]/g, d => FA[d]);
+    const toEn = s => String(s).replace(/[۰-۹]/g, d => FA.indexOf(d)).replace(/٫|\//g, ".");
+
+    // مقادیر اولیه اطلاعات هویتی و سازمانی دبیر (استخراج‌شده از سربرگ نمونه)
+    const DEFAULT_TEACHER = {
+      basmalah: "باسمه تعالی",
+      provinceOrg: "اداره کل آموزش و پرورش استان اصفهان",
+      districtOrg: "اداره آموزش و پرورش فولادشهر",
+      school: "دبیرستان دخترانه هیات امنائی حاج محمد اعتباری",
+      teacherName: "نورا حبیبی",
+      roleTitle: "",
+      channel: "",
+      stampText: "( مهر آموزشگاه )",
+      motto: "هیچ قله‌ای بلندتر از اراده تو نیست!"
+    };
+
+    // مقادیر اولیه تنظیمات ظاهری و خروجی
+    const DEFAULT_LOOK = {
+      font: "B Zar",
+      ts: "1",
+      frameColor: "#000000",
+      frameW: "1.5",
+      pageFrame: false,
+      answerMode: "end",
+      lines: true
+    };
+
+    // ۱۳ پروفایل اصلی درس‌ها (دسته‌بندی‌شده بر اساس رشته)
+    const BUILTIN_PROFILES = [
+      // رشته ادبیات و علوم انسانی
+      {
+        id: "hum_math_stat_1",
+        group: "رشته ادبیات و علوم انسانی",
+        label: "ریاضی و آمار ۱ ـ پایه دهم",
+        course: "ریاضی و آمار ۱",
+        grade: "دهم",
+        major: "ادبیات و علوم انسانی",
+        academicYear: "۱۴۰۶-۱۴۰۵",
+        term: "دی ماه",
+        examType: "",
+        date: "",
+        time: "۹۰ دقیقه",
+        total: "۲۰",
+        count: "",
+        sub: ""
+      },
+      {
+        id: "hum_math_stat_2",
+        group: "رشته ادبیات و علوم انسانی",
+        label: "ریاضی و آمار ۲ ـ پایه یازدهم",
+        course: "ریاضی و آمار ۲",
+        grade: "یازدهم",
+        major: "ادبیات و علوم انسانی",
+        academicYear: "۱۴۰۶-۱۴۰۵",
+        term: "دی ماه",
+        examType: "",
+        date: "",
+        time: "۹۰ دقیقه",
+        total: "۲۰",
+        count: "",
+        sub: ""
+      },
+      {
+        id: "hum_math_stat_3",
+        group: "رشته ادبیات و علوم انسانی",
+        label: "ریاضی و آمار ۳ ـ پایه دوازدهم",
+        course: "ریاضی و آمار ۳",
+        grade: "دوازدهم",
+        major: "ادبیات و علوم انسانی",
+        academicYear: "۱۴۰۶-۱۴۰۵",
+        term: "دی ماه",
+        examType: "",
+        date: "",
+        time: "۹۰ دقیقه",
+        total: "۲۰",
+        count: "",
+        sub: ""
+      },
+
+      // رشته علوم تجربی و ریاضی فیزیک
+      {
+        id: "shared_math_1",
+        group: "رشته علوم تجربی و ریاضی فیزیک",
+        label: "ریاضی ۱ ـ پایه دهم (مشترک رشته تجربی و ریاضی)",
+        course: "ریاضی ۱",
+        grade: "دهم",
+        major: "مشترک ریاضی و تجربی",
+        academicYear: "۱۴۰۶-۱۴۰۵",
+        term: "دی ماه",
+        examType: "",
+        date: "",
+        time: "۱۲۰ دقیقه",
+        total: "۲۰",
+        count: "",
+        sub: ""
+      },
+      {
+        id: "exp_math_2",
+        group: "رشته علوم تجربی و ریاضی فیزیک",
+        label: "ریاضی ۲ ـ پایه یازدهم تجربی",
+        course: "ریاضی ۲",
+        grade: "یازدهم",
+        major: "تجربی",
+        academicYear: "۱۴۰۶-۱۴۰۵",
+        term: "دی ماه",
+        examType: "",
+        date: "",
+        time: "۱۲۰ دقیقه",
+        total: "۲۰",
+        count: "",
+        sub: ""
+      },
+      {
+        id: "exp_math_3",
+        group: "رشته علوم تجربی و ریاضی فیزیک",
+        label: "ریاضی ۳ ـ پایه دوازدهم تجربی",
+        course: "ریاضی ۳",
+        grade: "دوازدهم",
+        major: "تجربی",
+        academicYear: "۱۴۰۶-۱۴۰۵",
+        term: "دی ماه",
+        examType: "",
+        date: "",
+        time: "۱۲۰ دقیقه",
+        total: "۲۰",
+        count: "",
+        sub: ""
+      },
+
+      // رشته ریاضی فیزیک
+      {
+        id: "math_calculus_1",
+        group: "رشته ریاضی فیزیک",
+        label: "حسابان ۱ ـ پایه یازدهم",
+        course: "حسابان ۱",
+        grade: "یازدهم",
+        major: "ریاضی",
+        academicYear: "۱۴۰۶-۱۴۰۵",
+        term: "دی ماه",
+        examType: "",
+        date: "",
+        time: "۱۲۰ دقیقه",
+        total: "۲۰",
+        count: "",
+        sub: ""
+      },
+      {
+        id: "math_calculus_2",
+        group: "رشته ریاضی فیزیک",
+        label: "حسابان ۲ ـ پایه دوازدهم",
+        course: "حسابان ۲",
+        grade: "دوازدهم",
+        major: "ریاضی",
+        academicYear: "۱۴۰۶-۱۴۰۵",
+        term: "دی ماه",
+        examType: "",
+        date: "",
+        time: "۱۲۰ دقیقه",
+        total: "۲۰",
+        count: "",
+        sub: ""
+      },
+      {
+        id: "math_geometry_1",
+        group: "رشته ریاضی فیزیک",
+        label: "هندسه ۱ ـ پایه دهم",
+        course: "هندسه ۱",
+        grade: "دهم",
+        major: "ریاضی",
+        academicYear: "۱۴۰۶-۱۴۰۵",
+        term: "دی ماه",
+        examType: "",
+        date: "",
+        time: "۹۰ دقیقه",
+        total: "۲۰",
+        count: "",
+        sub: ""
+      },
+      {
+        id: "math_geometry_2",
+        group: "رشته ریاضی فیزیک",
+        label: "هندسه ۲ ـ پایه یازدهم",
+        course: "هندسه ۲",
+        grade: "یازدهم",
+        major: "ریاضی",
+        academicYear: "۱۴۰۶-۱۴۰۵",
+        term: "دی ماه",
+        examType: "",
+        date: "",
+        time: "۹۰ دقیقه",
+        total: "۲۰",
+        count: "",
+        sub: ""
+      },
+      {
+        id: "math_geometry_3",
+        group: "رشته ریاضی فیزیک",
+        label: "هندسه ۳ ـ پایه دوازدهم",
+        course: "هندسه ۳",
+        grade: "دوازدهم",
+        major: "ریاضی",
+        academicYear: "۱۴۰۶-۱۴۰۵",
+        term: "دی ماه",
+        examType: "",
+        date: "",
+        time: "۹۰ دقیقه",
+        total: "۲۰",
+        count: "",
+        sub: ""
+      },
+      {
+        id: "math_stat_prob",
+        group: "رشته ریاضی فیزیک",
+        label: "آمار و احتمال ـ پایه یازدهم",
+        course: "آمار و احتمال",
+        grade: "یازدهم",
+        major: "ریاضی",
+        academicYear: "۱۴۰۶-۱۴۰۵",
+        term: "دی ماه",
+        examType: "",
+        date: "",
+        time: "۹۰ دقیقه",
+        total: "۲۰",
+        count: "",
+        sub: ""
+      },
+      {
+        id: "math_discrete",
+        group: "رشته ریاضی فیزیک",
+        label: "ریاضیات گسسته ـ پایه دوازدهم",
+        course: "ریاضیات گسسته",
+        grade: "دوازدهم",
+        major: "ریاضی",
+        academicYear: "۱۴۰۶-۱۴۰۵",
+        term: "دی ماه",
+        examType: "",
+        date: "",
+        time: "۹۰ دقیقه",
+        total: "۲۰",
+        count: "",
+        sub: ""
+      }
+    ];
+
+    const DEFAULT_EXAM_OPTIONS = {
+      showStudentBox: true,
+      showGradingRow: true,
+      showStamp: true,
+      showMotto: true
+    };
+
+    function createInitialState() {
+      const defProf = BUILTIN_PROFILES.find(p => p.id === "math_calculus_2") || BUILTIN_PROFILES[0];
+      return {
+        teacher: Object.assign({}, DEFAULT_TEACHER),
+        look: Object.assign({}, DEFAULT_LOOK),
+        activeProfileId: defProf.id,
+        profileOverrides: {},   // تغییرات ذخیره‌شده به‌عنوان پیش‌فرض هر پروفایل اصلی
+        customProfiles: [],     // پروفایل‌های سفارشی کاربر
+        exam: Object.assign({}, defProf, DEFAULT_EXAM_OPTIONS),
+        examModifiedFromProfile: false
+      };
+    }
+
+    let APP = createInitialState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return;
+        APP.teacher = Object.assign({}, DEFAULT_TEACHER, parsed.teacher || {});
+        APP.look = Object.assign({}, DEFAULT_LOOK, parsed.look || {});
+        APP.profileOverrides = parsed.profileOverrides || {};
+        APP.customProfiles = Array.isArray(parsed.customProfiles) ? parsed.customProfiles : [];
+        APP.activeProfileId = parsed.activeProfileId || "math_calculus_2";
+        const baseProf = getEffectiveProfile(APP.activeProfileId);
+        APP.exam = Object.assign({}, baseProf || BUILTIN_PROFILES[7], DEFAULT_EXAM_OPTIONS, parsed.exam || {});
+        APP.examModifiedFromProfile = !!parsed.examModifiedFromProfile;
+      } catch (e) {
+        console.warn("LocalStorage load error:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(APP));
+      } catch (e) {
+        console.warn("LocalStorage save error:", e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function getAllProfiles() {
+      const builtins = BUILTIN_PROFILES.map(p => {
+        const ov = APP.profileOverrides[p.id];
+        return ov ? Object.assign({}, p, ov, { isCustom: false }) : Object.assign({}, p, { isCustom: false });
+      });
+      const customs = APP.customProfiles.map(c => Object.assign({}, c, { group: "پروفایل‌های سفارشی من", isCustom: true }));
+      return [...builtins, ...customs];
+    }
+
+    function getEffectiveProfile(id) {
+      if (id === "__custom_new__") return null;
+      return getAllProfiles().find(p => p.id === id) || null;
+    }
+
+    // تبدیل تاریخ میلادی input[type=date] به تاریخ شمسی دقیق (الگوریتم استاندارد جلالی)
+    function gregorianToJalali(gy, gm, gd) {
+      const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+      let gy2 = (gm > 2) ? (gy + 1) : gy;
+      let days = 355666 + (365 * gy) + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) + gd + g_d_m[gm - 1];
+      let jy = -1595 + (33 * Math.floor(days / 12053));
+      days %= 12053;
+      jy += 4 * Math.floor(days / 1461);
+      days %= 1461;
+      if (days > 365) {
+        jy += Math.floor((days - 1) / 365);
+        days = (days - 1) % 365;
+      }
+      const jm = (days < 186) ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+      const jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+      const pad = n => String(n).padStart(2, "0");
+      return toFa(`${jy}/${pad(jm)}/${pad(jd)}`);
+    }
+
+    // =========================================================================
+    // ۳. رندر منوی کشویی پروفایل‌ها و همگام‌سازی کامل رابط کاربری و خروجی
+    // =========================================================================
+    function renderProfileSelect() {
+      const sel = document.getElementById("profileSelect");
+      if (!sel) return;
+      sel.innerHTML = "";
+      const all = getAllProfiles();
+      const groups = [
+        "رشته ادبیات و علوم انسانی",
+        "رشته علوم تجربی و ریاضی فیزیک",
+        "رشته ریاضی فیزیک",
+        "پروفایل‌های سفارشی من"
+      ];
+      groups.forEach(gName => {
+        const items = all.filter(p => p.group === gName);
+        if (!items.length) return;
+        const og = document.createElement("optgroup");
+        og.label = gName;
+        items.forEach(p => {
+          const opt = document.createElement("option");
+          opt.value = p.id;
+          opt.textContent = p.label;
+          og.appendChild(opt);
+        });
+        sel.appendChild(og);
+      });
+
+      const ogAction = document.createElement("optgroup");
+      ogAction.label = "سایر گزینه‌ها";
+      const optNew = document.createElement("option");
+      optNew.value = "__custom_new__";
+      optNew.textContent = "➕ تعریف پروفایل سفارشی جدید...";
+      ogAction.appendChild(optNew);
+      sel.appendChild(ogAction);
+
+      sel.value = APP.activeProfileId;
+      updateProfileBadgeAndStrip();
+    }
+
+    function updateProfileBadgeAndStrip() {
+      const badge = document.getElementById("profileStatusBadge");
+      const prof = getEffectiveProfile(APP.activeProfileId);
+      if (badge) {
+        if (APP.examModifiedFromProfile) {
+          badge.textContent = "تغییر دستی در آزمون جاری";
+          badge.className = "profile-badge modified";
+        } else if (prof && prof.isCustom) {
+          badge.textContent = "پروفایل سفارشی";
+          badge.className = "profile-badge custom";
+        } else {
+          badge.textContent = "پروفایل فعال";
+          badge.className = "profile-badge";
+        }
+      }
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || "—"; };
+      setTxt("metaCourse", APP.exam.course);
+      setTxt("metaGrade", APP.exam.grade);
+      setTxt("metaMajor", APP.exam.major);
+      setTxt("metaTerm", APP.exam.term);
+      setTxt("metaTime", APP.exam.time);
+      setTxt("metaTotal", APP.exam.total.trim() || toFa(autoTotal()));
+    }
+
+    function selectProfile(id) {
+      if (id === "__custom_new__") {
+        openCustomProfileModal();
+        document.getElementById("profileSelect").value = APP.activeProfileId;
+        return;
+      }
+      const prof = getEffectiveProfile(id);
+      if (!prof) return;
+      APP.activeProfileId = id;
+      // بارگذاری اطلاعات اختصاصی درس بدون دست‌زدن به اطلاعات دبیر
+      APP.exam = Object.assign({}, APP.exam, {
+        course: prof.course,
+        grade: prof.grade,
+        major: prof.major,
+        academicYear: prof.academicYear || APP.exam.academicYear || "۱۴۰۶-۱۴۰۵",
+        term: prof.term || "دی ماه",
+        examType: prof.examType || "",
+        date: prof.date || "",
+        time: prof.time || "۱۲۰ دقیقه",
+        total: prof.total || "۲۰",
+        count: prof.count || "",
+        sub: prof.sub || ""
+      });
+      APP.examModifiedFromProfile = false;
+      saveState();
+      syncFormsFromState();
+      applyAll();
+      showToast(`پروفایل «${prof.label}» بارگذاری شد.`);
+    }
+
+    function saveCurrentToProfile() {
+      const id = APP.activeProfileId;
+      const prof = getEffectiveProfile(id);
+      if (!prof) return;
+      const updatedFields = {
+        course: APP.exam.course,
+        grade: APP.exam.grade,
+        major: APP.exam.major,
+        academicYear: APP.exam.academicYear,
+        term: APP.exam.term,
+        examType: APP.exam.examType,
+        date: APP.exam.date,
+        time: APP.exam.time,
+        total: APP.exam.total,
+        count: APP.exam.count,
+        sub: APP.exam.sub
+      };
+      if (prof.isCustom) {
+        const idx = APP.customProfiles.findIndex(c => c.id === id);
+        if (idx >= 0) {
+          APP.customProfiles[idx] = Object.assign({}, APP.customProfiles[idx], updatedFields, {
+            label: `${updatedFields.course} ـ پایه ${updatedFields.grade}`
+          });
+        }
+        renderCustomProfilesList();
+      } else {
+        APP.profileOverrides[id] = updatedFields;
+      }
+      APP.examModifiedFromProfile = false;
+      saveState();
+      renderProfileSelect();
+      showToast("تغییرات به‌عنوان پیش‌فرض این پروفایل ذخیره شد.");
+    }
+
+    function resetCurrentProfile() {
+      const id = APP.activeProfileId;
+      if (APP.profileOverrides[id]) {
+        delete APP.profileOverrides[id];
+      }
+      const prof = getEffectiveProfile(id);
+      if (prof) {
+        selectProfile(id);
+        showToast("پروفایل به مقادیر اولیه بازگردانی شد.");
+      }
+    }
+
+    // =========================================================================
+    // ۴. مدیریت پروفایل‌های سفارشی (افزودن، ویرایش، حذف)
+    // =========================================================================
+    function openCustomProfileModal(editId) {
+      const box = document.getElementById("customProfileManager");
+      box.hidden = false;
+      clearCustomProfileForm();
+      if (editId) {
+        const cp = APP.customProfiles.find(c => c.id === editId);
+        if (cp) {
+          document.getElementById("customFormTitle").textContent = "✏️ ویرایش پروفایل سفارشی";
+          document.getElementById("cp_editId").value = cp.id;
+          document.getElementById("cp_course").value = cp.course || "";
+          document.getElementById("cp_grade").value = cp.grade || "";
+          document.getElementById("cp_major").value = cp.major || "";
+          document.getElementById("cp_label").value = cp.label || "";
+          document.getElementById("cp_time").value = cp.time || "";
+          document.getElementById("cp_total").value = cp.total || "";
+          document.getElementById("cp_term").value = cp.term || "";
+          document.getElementById("cp_examType").value = cp.examType || "";
+        }
+      }
+      renderCustomProfilesList();
+    }
+
+    function closeCustomProfileModal() {
+      document.getElementById("customProfileManager").hidden = true;
+    }
+
+    function clearCustomProfileForm() {
+      document.getElementById("customFormTitle").textContent = "➕ تعریف پروفایل درس جدید (سفارشی)";
+      document.getElementById("cp_editId").value = "";
+      ["cp_course", "cp_grade", "cp_major", "cp_label", "cp_time", "cp_total", "cp_term", "cp_examType"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+    }
+
+    function submitCustomProfile() {
+      const course = document.getElementById("cp_course").value.trim();
+      const grade = document.getElementById("cp_grade").value.trim();
+      const major = document.getElementById("cp_major").value.trim();
+      if (!course || !grade || !major) {
+        alert("لطفاً نام درس، پایه تحصیلی و رشته تحصیلی را وارد کنید.");
+        return;
+      }
+      const rawLabel = document.getElementById("cp_label").value.trim();
+      const label = rawLabel || `${course} ـ پایه ${grade} (${major})`;
+      const time = document.getElementById("cp_time").value.trim() || "۹۰ دقیقه";
+      const total = document.getElementById("cp_total").value.trim() || "۲۰";
+      const term = document.getElementById("cp_term").value.trim() || "دی ماه";
+      const examType = document.getElementById("cp_examType").value.trim() || "";
+      const editId = document.getElementById("cp_editId").value;
+
+      if (editId) {
+        const idx = APP.customProfiles.findIndex(c => c.id === editId);
+        if (idx >= 0) {
+          APP.customProfiles[idx] = Object.assign({}, APP.customProfiles[idx], {
+            label, course, grade, major, time, total, term, examType
+          });
+        }
+        saveState();
+        renderProfileSelect();
+        renderCustomProfilesList();
+        if (APP.activeProfileId === editId) selectProfile(editId);
+        clearCustomProfileForm();
+        showToast("پروفایل سفارشی ویرایش شد.");
+      } else {
+        const newId = "custom_" + Date.now();
+        APP.customProfiles.push({
+          id: newId,
+          label,
+          course,
+          grade,
+          major,
+          academicYear: APP.exam.academicYear || "۱۴۰۶-۱۴۰۵",
+          term,
+          examType,
+          date: "",
+          time,
+          total,
+          count: "",
+          sub: ""
+        });
+        saveState();
+        renderProfileSelect();
+        renderCustomProfilesList();
+        clearCustomProfileForm();
+        selectProfile(newId);
+        showToast(`پروفایل سفارشی «${label}» ایجاد و فعال شد.`);
+      }
+    }
+
+    function deleteCustomProfile(id) {
+      const target = APP.customProfiles.find(c => c.id === id);
+      if (!target) return;
+      if (!confirm(`آیا از حذف پروفایل سفارشی «${target.label}» مطمئن هستید؟`)) return;
+      APP.customProfiles = APP.customProfiles.filter(c => c.id !== id);
+      if (APP.activeProfileId === id) {
+        APP.activeProfileId = "math_calculus_2";
+        selectProfile(APP.activeProfileId);
+      } else {
+        saveState();
+        renderProfileSelect();
+      }
+      renderCustomProfilesList();
+      showToast("پروفایل سفارشی حذف شد.");
+    }
+
+    function renderCustomProfilesList() {
+      const list = document.getElementById("customProfilesList");
+      if (!list) return;
+      if (!APP.customProfiles.length) {
+        list.innerHTML = '<div style="font-size:12px;color:#64748b;">هنوز پروفایل سفارشی تعریف نشده است.</div>';
+        return;
+      }
+      list.innerHTML = "";
+      APP.customProfiles.forEach(cp => {
+        const row = document.createElement("div");
+        row.className = "custom-prof-item";
+        row.innerHTML = `
+          <div>
+            <strong style="color:#0f172a;">${escXmlText(cp.label)}</strong>
+            <span style="color:#475569;font-size:11.5px;margin-right:8px;">(${escXmlText(cp.course)} | ${escXmlText(cp.grade)} | ${escXmlText(cp.major)} | ${escXmlText(cp.time)} | بارم ${escXmlText(cp.total)})</span>
+          </div>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="btn btn-sm btn-outline" onclick="selectProfile('${cp.id}')">انتخاب</button>
+            <button type="button" class="btn btn-sm btn-amber" onclick="openCustomProfileModal('${cp.id}')">ویرایش</button>
+            <button type="button" class="btn btn-sm btn-red" onclick="deleteCustomProfile('${cp.id}')">حذف</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // ۵. محاسبات خودکار و اعمال داده‌ها روی برگه آزمون و پاسخ‌نامه
+    // =========================================================================
+    function autoCount() {
+      return document.querySelectorAll("#examBody tr[data-q]").length;
+    }
+
+    function autoTotal() {
+      let sum = 0;
+      document.querySelectorAll("#examBody tr[data-q] .col-score").forEach(td => {
+        const v = parseFloat(toEn(td.textContent.trim()));
+        if (!isNaN(v)) sum += v;
+      });
+      return String(Math.round(sum * 100) / 100).replace(".", "/");
+    }
+
+    function applyHeader() {
+      const cnt = (APP.exam.count || "").trim() || (toFa(autoCount()) + " سؤال");
+      const tot = (APP.exam.total || "").trim() || toFa(autoTotal());
+
+      const dataMap = Object.assign({}, APP.teacher, APP.exam, {
+        count: cnt,
+        total: tot
+      });
+
+      document.querySelectorAll("[data-h]").forEach(el => {
+        const k = el.dataset.h;
+        el.textContent = dataMap[k] != null ? dataMap[k] : "";
+      });
+
+      // مدیریت نمایش یا عدم نمایش اجزای اختیاری سربرگ
+      document.querySelectorAll('[data-vis="studentBox"]').forEach(el => el.hidden = !APP.exam.showStudentBox);
+      document.querySelectorAll('[data-vis="gradingRow"]').forEach(el => el.hidden = !APP.exam.showGradingRow);
+      document.querySelectorAll('[data-vis="stamp"]').forEach(el => el.hidden = !APP.exam.showStamp || !(APP.teacher.stampText || "").trim());
+      document.querySelectorAll('[data-vis="mottoRow"]').forEach(el => el.hidden = !APP.exam.showMotto || !(APP.teacher.motto || "").trim());
+      document.querySelectorAll('[data-vis="subLine"]').forEach(el => el.hidden = !(APP.exam.sub || "").trim());
+      document.querySelectorAll('[data-vis="examTypeLine"]').forEach(el => el.hidden = !(APP.exam.examType || "").trim());
+      document.querySelectorAll('[data-vis="roleTitleSpan"]').forEach(el => el.hidden = !(APP.teacher.roleTitle || "").trim());
+
+      const hasChannel = !!(APP.teacher.channel || "").trim();
+      document.querySelectorAll('[data-vis="channelLine"]').forEach(el => el.hidden = !hasChannel);
+      document.querySelectorAll("[data-h-link]").forEach(a => {
+        a.textContent = APP.teacher.channel || "";
+        a.setAttribute("href", APP.teacher.channel || "#");
+      });
+
+      updateProfileBadgeAndStrip();
+    }
+
+    function applyLook() {
+      const r = document.documentElement.style;
+      r.setProperty("--fa-font", `'${APP.look.font}', 'B Zar', 'Vazirmatn', Tahoma, sans-serif`);
+      r.setProperty("--ts", APP.look.ts);
+      r.setProperty("--frame-color", APP.look.frameColor);
+      r.setProperty("--frame-w", APP.look.frameW + "px");
+      document.querySelectorAll(".pdf-page").forEach(p => p.classList.toggle("page-frame", !!APP.look.pageFrame));
+    }
+
+    function applyAnswers() {
+      document.querySelectorAll(".ans-inline").forEach(x => x.remove());
+      const ansBody = document.getElementById("ansBody");
+      ansBody.querySelectorAll("tr[data-q]").forEach(x => x.remove());
+      const ansPage = document.getElementById("ansPage");
+      document.querySelectorAll("#examBody tr[data-q]").forEach(tr => {
+        const src = tr.querySelector(".ans-src");
+        if (!src) return;
+        if (APP.look.answerMode === "beside") {
+          const box = document.createElement("div");
+          box.className = "answer-box-ans ans-inline";
+          box.innerHTML = '<strong class="ans-tag">پاسخ تشریحی:</strong><br>' + src.innerHTML;
+          tr.querySelector(".col-desc").appendChild(box);
+        } else if (APP.look.answerMode === "end") {
+          const row = document.createElement("tr");
+          row.dataset.q = tr.dataset.q;
+          row.innerHTML = '<td class="col-row">' + tr.querySelector(".col-row").innerHTML + '</td>' +
+            '<td class="col-desc"><div class="answer-box-ans">' + src.innerHTML + '</div></td>' +
+            '<td class="col-score">' + tr.querySelector(".col-score").innerHTML + '</td>';
+          ansBody.appendChild(row);
+        }
+      });
+      ansPage.hidden = APP.look.answerMode !== "end";
+      const showLines = APP.look.lines && APP.look.answerMode !== "beside";
+      document.getElementById("pdf-wrapper").classList.toggle("no-lines", !showLines);
+    }
+
+    function applyPageNumbers() {
+      ["exam", "ans"].forEach(sec => {
+        const pages = Array.from(document.querySelectorAll('.pdf-page[data-sec="' + sec + '"]')).filter(p => !p.hidden);
+        pages.forEach((p, i) => {
+          p.querySelectorAll(".pg-n").forEach(x => x.textContent = toFa(i + 1));
+          p.querySelectorAll(".pg-t").forEach(x => x.textContent = toFa(pages.length));
+        });
+      });
+    }
+
+    function applyAll() {
+      applyLook();
+      applyAnswers();
+      applyHeader();
+      applyPageNumbers();
+    }
+
+    function syncWordFromSettings() {
+      WORD.font = APP.look.font;
+      WORD.textSz = String(Math.round(26 * parseFloat(APP.look.ts)));
+      WORD.noteSz = String(Math.round(22 * parseFloat(APP.look.ts)));
+      WORD.frameColor = APP.look.frameColor.replace("#", "").toUpperCase();
+      WORD.frameSz = Math.round(parseFloat(APP.look.frameW) * 6);
+      WORD.pageFrame = !!APP.look.pageFrame;
+      WORD.lines = !!APP.look.lines && APP.look.answerMode !== "beside";
+    }
+
+    // =========================================================================
+    // ۶. اتصال فرم‌های پنل به وضعیت برنامه + بازگردانی و JSON
+    // =========================================================================
+    const LOOK_SELECTS = ["font", "ts", "frameColor", "frameW", "answerMode"];
+    const TEACHER_KEYS = ["basmalah", "provinceOrg", "districtOrg", "school", "teacherName", "roleTitle", "channel", "motto", "stampText"];
+    const EXAM_TEXT_KEYS = ["course", "sub", "academicYear", "time", "date", "total", "count"];
+    const EXAM_SELECT_KEYS = ["grade", "major", "term", "examType"];
+    const EXAM_CHK_KEYS = ["showStudentBox", "showGradingRow", "showStamp", "showMotto"];
+
+    function syncFormsFromState() {
+      renderProfileSelect();
+
+      TEACHER_KEYS.forEach(k => {
+        const el = document.getElementById("tc_" + k);
+        if (el) el.value = APP.teacher[k] || "";
+      });
+
+      EXAM_TEXT_KEYS.forEach(k => {
+        const el = document.getElementById("ex_" + k);
+        if (el) el.value = APP.exam[k] || "";
+      });
+
+      EXAM_SELECT_KEYS.forEach(k => {
+        const el = document.getElementById("ex_" + k);
+        if (!el) return;
+        const val = APP.exam[k] || "";
+        // اگر مقدار سفارشی در گزینه‌های select نبود، موقتاً اضافه شود
+        if (val && !Array.from(el.options).some(o => o.value === val)) {
+          const opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = val;
+          el.appendChild(opt);
+        }
+        el.value = val;
+      });
+
+      EXAM_CHK_KEYS.forEach(k => {
+        const el = document.getElementById("ex_" + k);
+        if (el) el.checked = !!APP.exam[k];
+      });
+
+      LOOK_SELECTS.forEach(k => {
+        const el = document.getElementById("s_" + k);
+        if (el) el.value = APP.look[k];
+      });
+      document.getElementById("s_pageFrame").checked = !!APP.look.pageFrame;
+      document.getElementById("s_lines").checked = !!APP.look.lines;
+    }
+
+    function bindAllEvents() {
+      document.getElementById("profileSelect").addEventListener("change", e => {
+        selectProfile(e.target.value);
+      });
+
+      TEACHER_KEYS.forEach(k => {
+        const el = document.getElementById("tc_" + k);
+        if (!el) return;
+        el.addEventListener("input", () => {
+          APP.teacher[k] = el.value;
+          saveState();
+          applyHeader();
+        });
+      });
+
+      const markExamModified = () => {
+        APP.examModifiedFromProfile = true;
+        saveState();
+        applyHeader();
+      };
+
+      EXAM_TEXT_KEYS.forEach(k => {
+        const el = document.getElementById("ex_" + k);
+        if (!el) return;
+        el.addEventListener("input", () => {
+          APP.exam[k] = el.value;
+          markExamModified();
+        });
+      });
+
+      EXAM_SELECT_KEYS.forEach(k => {
+        const el = document.getElementById("ex_" + k);
+        if (!el) return;
+        el.addEventListener("change", () => {
+          APP.exam[k] = el.value;
+          markExamModified();
+        });
+      });
+
+      EXAM_CHK_KEYS.forEach(k => {
+        const el = document.getElementById("ex_" + k);
+        if (!el) return;
+        el.addEventListener("change", () => {
+          APP.exam[k] = el.checked;
+          saveState();
+          applyHeader();
+        });
+      });
+
+      const datePicker = document.getElementById("ex_datePicker");
+      if (datePicker) {
+        datePicker.addEventListener("change", () => {
+          if (!datePicker.value) return;
+          const parts = datePicker.value.split("-").map(Number);
+          if (parts.length === 3) {
+            const jStr = gregorianToJalali(parts[0], parts[1], parts[2]);
+            APP.exam.date = jStr;
+            document.getElementById("ex_date").value = jStr;
+            markExamModified();
+          }
+        });
+      }
+
+      LOOK_SELECTS.forEach(k => {
+        const el = document.getElementById("s_" + k);
+        if (!el) return;
+        el.addEventListener("change", () => {
+          APP.look[k] = el.value;
+          saveState();
+          applyAll();
+        });
+      });
+
+      [["pageFrame", "s_pageFrame"], ["lines", "s_lines"]].forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("change", () => {
+          APP.look[k] = el.checked;
+          saveState();
+          applyAll();
+        });
+      });
+    }
+
+    // بازگردانی مستقل اطلاعات هویتی دبیر (بدون آسیب به پروفایل‌ها)
+    function resetTeacherInfo() {
+      if (!confirm("اطلاعات دبیر و سربرگ سازمانی به مقادیر اولیه بازگردانده شود؟ (پروفایل‌های درسی حفظ می‌شوند)")) return;
+      APP.teacher = Object.assign({}, DEFAULT_TEACHER);
+      saveState();
+      syncFormsFromState();
+      applyHeader();
+      showToast("اطلاعات دبیر به مقادیر اولیه سربرگ بازگردانی شد.");
+    }
+
+    // بازگردانی مستقل تنظیمات ظاهری (بدون آسیب به اطلاعات دبیر و پروفایل‌ها)
+    function resetLookSettings() {
+      APP.look = Object.assign({}, DEFAULT_LOOK);
+      saveState();
+      syncFormsFromState();
+      applyAll();
+      showToast("تنظیمات ظاهری به حالت پیش‌فرض بازگشت.");
+    }
+
+    // خروجی گرفتن از کل تنظیمات و پروفایل‌ها در قالب JSON
+    function exportBackupJson() {
+      const payload = {
+        app: "MathExamGenerator_Personalized",
+        version: "1.0",
+        exportedAt: new Date().toISOString(),
+        data: APP
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `پشتیبان_تنظیمات_آزمون_${(APP.teacher.teacherName || "دبیر").replace(/\s+/g, "_")}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast("فایل پشتیبان JSON دانلود شد.");
+    }
+
+    // وارد کردن مجدد فایل پشتیبان JSON
+    function importBackupJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const data = parsed && parsed.data ? parsed.data : parsed;
+          if (!data || (!data.teacher && !data.exam && !data.customProfiles)) {
+            throw new Error("ساختار فایل پشتیبان معتبر نیست.");
+          }
+          APP.teacher = Object.assign({}, DEFAULT_TEACHER, data.teacher || {});
+          APP.look = Object.assign({}, DEFAULT_LOOK, data.look || {});
+          APP.profileOverrides = data.profileOverrides || {};
+          APP.customProfiles = Array.isArray(data.customProfiles) ? data.customProfiles : [];
+          APP.activeProfileId = data.activeProfileId || "math_calculus_2";
+          APP.exam = Object.assign({}, getEffectiveProfile(APP.activeProfileId) || BUILTIN_PROFILES[7], DEFAULT_EXAM_OPTIONS, data.exam || {});
+          APP.examModifiedFromProfile = !!data.examModifiedFromProfile;
+
+          saveState();
+          syncFormsFromState();
+          renderCustomProfilesList();
+          applyAll();
+          showToast("تنظیمات و پروفایل‌ها با موفقیت از فایل JSON بازیابی شدند.");
+        } catch (err) {
+          alert("خطا در خواندن فایل پشتیبان JSON: " + err.message);
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    function toggleLib() {
+      const l = document.getElementById("shapeLib");
+      l.hidden = !l.hidden;
+    }
+
+    function copySvg(btn) {
+      const svg = btn.parentElement.querySelector("svg");
+      const txt = svgToXmlString(svg);
+      try {
+        navigator.clipboard.writeText(txt);
+        btn.textContent = "کپی شد ✓";
+        setTimeout(() => btn.textContent = "کپی کد SVG", 1400);
+      } catch (e) {
+        prompt("کد SVG را کپی کنید:", txt);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      syncFormsFromState();
+      bindAllEvents();
+      applyAll();
+    });
+  </script>
+</body>
+</html>
