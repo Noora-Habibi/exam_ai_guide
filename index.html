@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="جعبه‌ابزار هوشمند دبیر ریاضی؛ راهنمای استفاده از هوش مصنوعی برای طراحی آزمون و تهیه پاسخ‌نامه.">
+  <title>جعبه‌ابزار هوشمند دبیر ریاضی</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      color-scheme: light;
+      --ink: #17243b;
+      --muted: #64748b;
+      --line: #e4eaf2;
+      --paper: #ffffff;
+      --canvas: #f5f7fb;
+      --blue: #3159a8;
+      --blue-soft: #edf3ff;
+      --teal: #167c78;
+      --teal-soft: #eaf7f5;
+      --amber: #a56818;
+      --amber-soft: #fff5e7;
+      --shadow: 0 16px 42px rgba(28, 48, 82, .07);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 8% 2%, rgba(49, 89, 168, .07), transparent 25rem),
+        var(--canvas);
+      color: var(--ink);
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      line-height: 1.9;
+    }
+    a { color: inherit; }
+    .page { width: min(1060px, calc(100% - 36px)); margin: 0 auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 18px; padding: 22px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark {
+      display: grid; place-items: center; width: 44px; height: 44px;
+      border-radius: 14px; color: white; font-size: 21px; font-weight: 800;
+      background: linear-gradient(145deg, #4269b7, #253f7a);
+      box-shadow: 0 8px 18px rgba(49, 89, 168, .2);
+    }
+    .brand-name { font-weight: 800; font-size: 15px; letter-spacing: -.2px; }
+    .brand-caption { display: block; color: var(--muted); font-size: 11px; font-weight: 500; }
+    .top-link {
+      text-decoration: none; color: var(--muted); font-size: 13px;
+      padding: 8px 12px; border-radius: 10px;
+    }
+    .top-link:hover { background: #eaf0f8; color: var(--ink); }
+
+    .hero {
+      position: relative; overflow: hidden; padding: clamp(30px, 6vw, 58px);
+      border: 1px solid #e6ebf4; border-radius: 28px;
+      background: linear-gradient(115deg, #fff 15%, #f1f5ff 100%);
+      box-shadow: var(--shadow);
+    }
+    .hero::after {
+      content: "∑"; position: absolute; left: 5%; top: -34px;
+      color: rgba(49, 89, 168, .065); font-size: 210px; font-weight: 800;
+      line-height: 1; pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 99px; background: var(--blue-soft);
+      color: var(--blue); font-size: 12px; font-weight: 700;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #5279c5; }
+    h1 { margin: 17px 0 10px; font-size: clamp(27px, 4vw, 42px); line-height: 1.5; letter-spacing: -.8px; }
+    .hero p { max-width: 650px; margin: 0; color: #53627a; font-size: 15px; }
+    .hero-note {
+      display: flex; align-items: flex-start; gap: 10px; margin-top: 24px;
+      color: #52617a; font-size: 12px; max-width: 700px;
+    }
+    .hero-note span:first-child { color: var(--teal); font-weight: 800; }
+
+    .section-head {
+      display: flex; align-items: end; justify-content: space-between;
+      gap: 18px; margin: 42px 2px 18px;
+    }
+    .section-head h2 { margin: 0; font-size: 21px; }
+    .section-head p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .tool-card {
+      display: flex; flex-direction: column; min-height: 255px;
+      padding: 23px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--paper); box-shadow: 0 8px 25px rgba(28, 48, 82, .035);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .tool-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #cbd7e8; }
+    .tool-icon {
+      display: grid; place-items: center; width: 46px; height: 46px;
+      border-radius: 15px; font-size: 21px; margin-bottom: 15px;
+    }
+    .tool-icon.blue { background: var(--blue-soft); color: var(--blue); }
+    .tool-icon.teal { background: var(--teal-soft); color: var(--teal); }
+    .tool-icon.amber { background: var(--amber-soft); color: var(--amber); }
+    .tool-card h3 { margin: 0 0 7px; font-size: 17px; }
+    .tool-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 2; }
+    .card-link {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: auto;
+      padding-top: 20px; color: var(--blue); text-decoration: none;
+      font-size: 13px; font-weight: 700;
+    }
+    .card-link span { transition: transform .2s ease; }
+    .card-link:hover span { transform: translateX(-4px); }
+
+    .workflow {
+      margin-top: 42px; padding: 28px; border: 1px solid var(--line);
+      border-radius: var(--radius); background: rgba(255,255,255,.82);
+    }
+    .workflow h2 { margin: 0; font-size: 20px; }
+    .workflow-intro { margin: 5px 0 22px; color: var(--muted); font-size: 13px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step { display: flex; align-items: flex-start; gap: 12px; }
+    .step-number {
+      flex: 0 0 34px; display: grid; place-items: center; width: 34px; height: 34px;
+      border-radius: 11px; background: #edf2fa; color: var(--blue); font-size: 14px; font-weight: 800;
+    }
+    .step h3 { margin: 0 0 4px; font-size: 14px; }
+    .step p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
+    .tip {
+      display: flex; gap: 11px; align-items: flex-start; margin-top: 23px;
+      padding: 13px 15px; border-radius: 14px; background: #f2f7f7;
+      color: #426765; font-size: 12px;
+    }
+    .tip strong { color: #176d69; white-space: nowrap; }
+
+    footer {
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding: 25px 2px 34px; color: #8792a4; font-size: 11px;
+    }
+    footer a { color: #64748b; text-decoration: none; }
+    footer a:hover { color: var(--blue); }
+
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .tool-card { min-height: 0; }
+      .card-link { padding-top: 14px; }
+      .steps { grid-template-columns: 1fr; gap: 17px; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .hero::after { left: -20px; top: 0; font-size: 150px; }
+      .workflow { padding: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="صفحه اصلی">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span>
+          <span class="brand-name">جعبه‌ابزار هوشمند دبیر ریاضی</span>
+          <span class="brand-caption">ابزارهای کاربردی برای طراحی و ارزشیابی</span>
+        </span>
+      </a>
+      <a class="top-link" href="#how-to-use">راهنمای شروع</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="main-title">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> دستیار هوشمند طراحی آزمون</span>
+        <h1 id="main-title">کارهای تکراری را هوشمندتر انجام دهید.</h1>
+        <p>
+          این مجموعه برای کمک به دبیران ریاضی در طراحی آزمون‌های تازه و آماده‌سازی
+          پاسخ‌نامه‌های منظم با کمک هوش مصنوعی تهیه شده است. ابزار موردنیازتان را
+          انتخاب کنید و طبق راهنمای همان بخش پیش بروید.
+        </p>
+        <div class="hero-note">
+          <span aria-hidden="true">✦</span>
+          <span>قالب‌ها و راهنماها مکمل یکدیگرند؛ برای گرفتن خروجی دقیق‌تر، پیش از ارسال درخواست به Gemini، راهنمای ابزار انتخابی را کامل بخوانید.</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="tools-title">
+        <div class="section-head">
+          <div>
+            <h2 id="tools-title">ابزارهای این مجموعه</h2>
+            <p>یکی از مسیرهای زیر را متناسب با کاری که می‌خواهید انجام دهید انتخاب کنید.</p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <article class="tool-card">
+            <div class="tool-icon blue" aria-hidden="true">▤</div>
+            <h3>قالب اصلی آزمون و پاسخ‌نامه</h3>
+            <p>فایل تنظیمات و قالبی که خروجی را به ساختار و صفحه‌آرایی موردنظر شما نزدیک می‌کند.</p>
+            <a class="card-link" href="./tools/exam_template.html">مشاهده قالب <span aria-hidden="true">←</span></a>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-icon teal" aria-hidden="true">✓</div>
+            <h3>راهنمای تهیه پاسخ‌نامه</h3>
+            <p>برای تبدیل نمونه‌سؤال به پاسخ‌نامه‌ای مرحله‌به‌مرحله، خوانا و همراه با بارم‌بندی.</p>
+            <a class="card-link" href="./guides/answer_key.html">مطالعه راهنمای پاسخ‌نامه <span aria-hidden="true">←</span></a>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-icon amber" aria-hidden="true">✎</div>
+            <h3>راهنمای طراحی آزمون جدید</h3>
+            <p>برای ساخت نمونه‌سؤال‌های تازه با توجه به جدول هدف‌ـمحتوا، بارم فصل‌ها و سبک نمونه‌آزمون.</p>
+            <a class="card-link" href="./guides/question_maker.html">مطالعه راهنمای طراحی سؤال <span aria-hidden="true">←</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="workflow" id="how-to-use" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">روش استفاده در سه گام</h2>
+        <p class="workflow-intro">برای شروع، به ترتیب این سه مرحله را انجام دهید:</p>
+        <div class="steps">
+          <div class="step">
+            <span class="step-number">۱</span>
+            <div>
+              <h3>ابزار مناسب را انتخاب کنید</h3>
+              <p>بسته به اینکه پاسخ‌نامه می‌خواهید یا آزمون تازه، وارد راهنمای مربوط شوید.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-number">۲</span>
+            <div>
+              <h3>فایل‌های لازم را بارگذاری کنید</h3>
+              <p>فایل‌های معرفی‌شده در راهنما را در گفت‌وگوی Gemini بارگذاری کنید.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-number">۳</span>
+            <div>
+              <h3>پرامپت را ارسال و خروجی را بررسی کنید</h3>
+              <p>متن پرامپت همان راهنما را بفرستید و درستی محاسبات، بارم‌بندی و محتوا را بررسی کنید.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tip">
+          <strong>نکته مهم</strong>
+          <span>هوش مصنوعی ممکن است در حل سؤال یا تخصیص بارم خطا کند. خروجی نهایی را پیش از استفاده یا ارائه به دانش‌آموزان، حتماً از نظر علمی و آموزشی بازبینی کنید.</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>جعبه‌ابزار هوشمند دبیر ریاضی</span>
+      <span>طراحی‌شده برای استفاده آموزشی · <a href="#main-title">بازگشت به بالای صفحه ↑</a></span>
+    </footer>
+  </div>
+</body>
+</html>
