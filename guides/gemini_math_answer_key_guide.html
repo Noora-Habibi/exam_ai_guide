@@ -1,1 +1,131 @@
-place holder
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای دریافت پاسخ‌نامه تشریحی ریاضی با Gemini</title>
+<style>
+:root{--ink:#202938;--muted:#657184;--line:#e5e9ef;--bg:#f5f7fa;--accent:#315c9b;--accent2:#eaf1fb;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.95}
+main{max-width:900px;margin:38px auto;padding:0 18px 40px}
+header{background:linear-gradient(135deg,#233f68,#4774aa);color:white;padding:30px 28px;border-radius:18px;margin-bottom:22px}
+header h1{font-size:25px;margin:0 0 8px}
+header p{margin:0;color:#e8eff9}
+.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 5px 18px rgba(26,42,66,.04)}
+h2{font-size:19px;margin:0 0 12px}
+p{margin:8px 0}
+.muted{color:var(--muted);font-size:14px}
+.steps{padding-right:22px;margin:8px 0}
+.steps li{padding:3px 0}
+.file{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+.file b{display:block}
+.num{flex:0 0 30px;height:30px;border-radius:9px;background:var(--accent2);color:var(--accent);display:grid;place-items:center;font-weight:bold}
+.notice{background:#fff8e9;border-right:4px solid #d69b2d;padding:12px 15px;border-radius:9px;font-size:14px;margin-top:12px}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+button{border:0;border-radius:10px;background:var(--accent);color:white;padding:11px 18px;font:inherit;font-size:14px;cursor:pointer}
+button:hover{filter:brightness(.94)}
+button:focus-visible{outline:3px solid #9bb9e6;outline-offset:2px}
+#prompt{white-space:pre-wrap;direction:rtl;text-align:right;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:17px;max-height:540px;overflow:auto;font-size:13.5px;line-height:2}
+.status{font-size:13px;color:#26734d;min-height:24px;margin-top:6px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:14px}
+@media(max-width:600px){main{margin:16px auto}header{padding:23px 19px}header h1{font-size:21px}.card{padding:17px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>دریافت پاسخ‌نامه تشریحی آزمون ریاضی با کمک Gemini</h1>
+  <p>راهنمای کوتاه بارگذاری فایل‌ها و استفاده از پرامپت آماده</p>
+</header>
+
+<section class="card">
+  <h2>۱. چه فایل‌هایی باید در Gemini بارگذاری کنید؟</h2>
+  <div class="file">
+    <div class="num">۱</div>
+    <div><b>فایل HTML قالب پاسخ‌نامه</b><span class="muted">همان فایل HTML شخصی‌سازی‌شده‌ای که برای تنظیم ظاهر و ساختار پاسخ‌نامه در اختیار دارید.</span></div>
+  </div>
+  <div class="file">
+    <div class="num">۲</div>
+    <div><b>فایل PDF آزمون</b><span class="muted">نسخه کامل و خوانای آزمونی که می‌خواهید پاسخ‌نامه آن تهیه شود؛ همه صفحه‌ها و شکل‌ها در فایل باشد.</span></div>
+  </div>
+  <div class="notice">اگر تنظیمات قالب فقط در حافظه مرورگر ذخیره شده باشند، ممکن است همراه فایل HTML منتقل نشوند. در این حالت، تنظیمات موردنظر را در متن گفتگو برای Gemini توضیح دهید یا از نسخه‌ای استفاده کنید که تنظیمات در خود فایل ذخیره شده‌اند.</div>
+</section>
+
+<section class="card">
+  <h2>۲. مراحل انجام کار</h2>
+  <ol class="steps">
+    <li>وارد Gemini شوید و یک گفت‌وگوی جدید باز کنید.</li>
+    <li>فایل HTML قالب و فایل PDF آزمون را هر دو به گفتگو پیوست کنید.</li>
+    <li>روی دکمه «کپی پرامپت» در همین صفحه بزنید.</li>
+    <li>متن کپی‌شده را در کادر پیام Gemini جای‌گذاری و ارسال کنید.</li>
+    <li>اگر Gemini درباره بارم کل یا بخش ناخوانایی سؤال کرد، اطلاعات لازم را پاسخ دهید.</li>
+    <li>پاسخ‌نامه تولیدشده را بررسی کنید؛ به‌ویژه محاسبات، شکل‌ها و جمع بارم‌ها.</li>
+  </ol>
+</section>
+
+<section class="card">
+  <div class="prompt-head">
+    <h2>۳. متن پرامپت آماده</h2>
+    <button id="copyBtn" type="button">کپی کامل پرامپت</button>
+  </div>
+  <p class="muted">این متن را پس از پیوست‌کردن هر دو فایل، در Gemini ارسال کنید.</p>
+  <div id="prompt">نقش تو یک متخصص طراحی پاسخ‌نامه تشریحی و ارزشیابی درس ریاضی در دوره متوسطه هستی. دو فایل به این گفتگو پیوست کرده‌ام:
+۱) یک فایل HTML که قالب و امکانات موردنظر من برای تنظیم پاسخ‌نامه را نشان می‌دهد.
+۲) فایل PDF آزمون ریاضی که باید برای آن پاسخ‌نامه تهیه شود.
+
+هدف، تهیه یک پاسخ‌نامه دقیق، کامل، آموزشی و قابل استفاده برای تصحیح برگه‌های دانش‌آموزان است. لطفاً مراحل زیر را با دقت انجام بده:
+
+بخش اول ـ بررسی فایل‌ها و استخراج آزمون
+۱. ابتدا فایل HTML را بررسی کن و ساختار، قالب‌بندی، گزینه‌ها و امکاناتی را که واقعاً در کد فایل وجود دارد شناسایی کن. پاسخ‌نامه را تا حد امکان مطابق همین قالب و قابلیت‌های واقعی آن تنظیم کن.
+۲. فایل PDF را صفحه‌به‌صفحه بررسی کن و تمام سؤال‌ها، زیرسؤال‌ها، شماره‌ها، عبارت‌های ریاضی، شکل‌ها، نمودارها و جدول‌ها را استخراج کن.
+۳. ترتیب، شماره‌گذاری و متن سؤال‌ها را دقیقاً مطابق آزمون حفظ کن. هیچ سؤال یا زیرسؤالی را حذف، ادغام یا جابه‌جا نکن.
+۴. اگر بخشی از متن، عدد، علامت، شکل یا نمودار ناخواناست یا درباره آن اطمینان نداری، حدس نزن. محل ابهام را دقیق مشخص کن و پیش از حل آن از من توضیح بخواه.
+۵. اگر بارم کل آزمون یا بارم سؤال‌ها در فایل مشخص نیست، پیش از نهایی‌کردن پاسخ‌نامه از من سؤال کن. بارم اعلام‌شده از سوی من را مبنا قرار بده.
+
+بخش دوم ـ حل تشریحی
+۶. همه سؤال‌ها و زیرسؤال‌ها را به‌صورت کامل و مرحله‌به‌مرحله حل کن؛ صرفاً نوشتن جواب نهایی کافی نیست.
+۷. راه‌حل‌ها با سطح علمی، نمادگذاری و روش‌های متناسب با کتاب درسی و پایه تحصیلی آزمون هماهنگ باشند. از روش‌های پیچیده یا خارج از سطح مورد انتظار دانش‌آموزان استفاده نکن، مگر آنکه سؤال چنین روشی را اقتضا کند.
+۸. در محاسبات، تبدیل‌ها، ساده‌سازی‌ها، استدلال‌ها، تعیین دامنه، بررسی شرط‌ها و نوشتن نتیجه نهایی دقت کن. واحدها، محدودیت‌ها و جواب‌های نامعتبر احتمالی را نیز در نظر بگیر.
+۹. اگر برای سؤالی بیش از یک روش استاندارد و صحیح وجود دارد، در صورت مفیدبودن روش جایگزین را نیز ذکر کن یا دست‌کم تصریح کن که روش‌های صحیح دیگر قابل قبول‌اند.
+
+بخش سوم ـ بارم‌بندی و راهنمای تصحیح
+۱۰. برای هر سؤال و زیرسؤال، بارم همان بخش را مشخص کن و آن را بین مراحل اصلی حل به‌صورت منطقی و متناسب توزیع کن.
+۱۱. اگر بارم رسمی یا بارم اعلام‌شده از طرف من وجود دارد، مجموع بارم‌های پیشنهادی تو نباید از آن بیشتر یا کمتر شود. اگر بارم مشخصی وجود ندارد، بارم پیشنهادی را با ذکر این موضوع ارائه کن.
+۱۲. بارم هر مرحله باید با اهمیت و دشواری آن متناسب باشد؛ نوشتن جواب نهایی، استدلال کلیدی و محاسبات اصلی را به‌درستی ارزش‌گذاری کن.
+۱۳. برای یک خطای اولیه، کسر نمره مضاعف در مراحل بعدی در نظر نگیر؛ اگر دانش‌آموز با ادامه‌دادن منطقی همان خطا، روش درستی را دنبال کرده است، مطابق اصول تصحیح منصفانه عمل کن.
+۱۴. روش‌های جایگزینِ صحیح و قابل دفاع را بپذیر. اگر پاسخ نهایی درست ولی مسیر حل ناقص است، بارم را متناسب با مراحل انجام‌شده تعیین کن.
+۱۵. در پایان، جمع بارم زیرسؤال‌ها، سؤال‌ها و کل آزمون را جداگانه کنترل کن تا دقیقاً با بارم کل مورد توافق برابر باشد.
+
+بخش چهارم ـ کنترل نهایی و ارائه خروجی
+۱۶. پیش از ارائه پاسخ‌نامه، یک بار دیگر تمام حل‌ها را از نظر صحت ریاضی، محاسبات عددی، علامت‌ها، شروط و جواب نهایی بازبینی کن.
+۱۷. شماره‌گذاری پاسخ‌ها را با شماره‌گذاری آزمون تطبیق بده و مطمئن شو هیچ بخش یا زیرسؤالی جا نیفتاده است.
+۱۸. جمع بارم‌ها را دوباره محاسبه کن و هر ناسازگاری را اصلاح کن.
+۱۹. پاسخ‌نامه را خوانا، منظم و با تفکیک روشن سؤال‌ها، مراحل حل، جواب نهایی و بارم هر مرحله ارائه کن.
+۲۰. خروجی را مطابق ساختار و امکانات واقعی فایل HTML پیوست‌شده آماده کن. اگر فایل امکان دریافت یا نمایش پاسخ‌ها را دارد، از همان قابلیت استفاده کن. اگر چنین امکانی ندارد، پاسخ‌نامه را در قالبی مرتب و قابل کپی ارائه بده و صریح بگو که امکان ویرایش مستقیم فایل وجود نداشته است. ادعا نکن که فایل HTML را تغییر داده یا خروجی‌ای در آن ذخیره کرده‌ای، مگر اینکه واقعاً این کار را انجام داده باشی.
+
+در تمام مراحل، دقت علمی و وفاداری به متن آزمون بر سرعت اولویت دارد. اگر برای ادامه کار به اطلاعاتی نیاز داری، به‌جای حدس‌زدن سؤال مشخصی از من بپرس.</div>
+  <div class="status" id="status" aria-live="polite"></div>
+</section>
+
+<footer>راهنمای استفاده در کارگاه هوش مصنوعی دبیران ریاضی</footer>
+</main>
+<script>
+const btn=document.getElementById('copyBtn');
+const promptText=document.getElementById('prompt').innerText;
+const status=document.getElementById('status');
+btn.addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(promptText);
+    status.textContent='پرامپت با موفقیت کپی شد؛ آن را در Gemini جای‌گذاری کنید.';
+  }catch(e){
+    const range=document.createRange();
+    range.selectNodeContents(document.getElementById('prompt'));
+    const selection=window.getSelection();
+    selection.removeAllRanges();selection.addRange(range);
+    status.textContent='کپی خودکار ممکن نشد؛ متن انتخاب شده است. کلیدهای Ctrl+C را بزنید.';
+  }
+});
+</script>
+</body>
+</html>
